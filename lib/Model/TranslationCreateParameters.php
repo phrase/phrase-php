@@ -341,7 +341,7 @@ class TranslationCreateParameters implements ModelInterface, ArrayAccess
     /**
      * Sets content
      *
-     * @param string|null $content Translation content
+     * @param string|null $content Translation content. Send an empty string or `null` to create the translation with empty content. The Phrase CLI drops `null` values before sending, so use an empty string there.
      *
      * @return $this
      */
