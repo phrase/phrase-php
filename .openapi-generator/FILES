@@ -189,6 +189,7 @@ docs/Model/LocaleDownloadParams.md
 docs/Model/LocaleDownloadResult.md
 docs/Model/LocalePreview.md
 docs/Model/LocalePreview1.md
+docs/Model/LocalePreviewGlobal.md
 docs/Model/LocaleReport.md
 docs/Model/LocaleStatistics.md
 docs/Model/LocaleTeamPreview.md
@@ -509,6 +510,7 @@ lib/Model/LocaleDownloadParams.php
 lib/Model/LocaleDownloadResult.php
 lib/Model/LocalePreview.php
 lib/Model/LocalePreview1.php
+lib/Model/LocalePreviewGlobal.php
 lib/Model/LocaleReport.php
 lib/Model/LocaleStatistics.php
 lib/Model/LocaleTeamPreview.php
@@ -823,6 +825,7 @@ test/Model/LocaleDownloadParamsTest.php
 test/Model/LocaleDownloadResultTest.php
 test/Model/LocaleDownloadTest.php
 test/Model/LocalePreview1Test.php
+test/Model/LocalePreviewGlobalTest.php
 test/Model/LocalePreviewTest.php
 test/Model/LocaleReportTest.php
 test/Model/LocaleStatisticsTest.php

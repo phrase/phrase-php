@@ -57,7 +57,7 @@ class JobTemplateLocales implements ModelInterface, ArrayAccess
     protected static $openAPITypes = [
         'id' => 'string',
         'job_template' => '\Phrase\Model\JobTemplatePreview',
-        'locale' => '\Phrase\Model\LocalePreview',
+        'locale' => '\Phrase\Model\LocalePreviewGlobal',
         'users' => '\Phrase\Model\LocaleUserPreview[]',
         'teams' => '\Phrase\Model\LocaleTeamPreview[]'
     ];
@@ -277,7 +277,7 @@ class JobTemplateLocales implements ModelInterface, ArrayAccess
     /**
      * Gets locale
      *
-     * @return \Phrase\Model\LocalePreview|null
+     * @return \Phrase\Model\LocalePreviewGlobal|null
      */
     public function getLocale()
     {
@@ -287,7 +287,7 @@ class JobTemplateLocales implements ModelInterface, ArrayAccess
     /**
      * Sets locale
      *
-     * @param \Phrase\Model\LocalePreview|null $locale locale
+     * @param \Phrase\Model\LocalePreviewGlobal|null $locale locale
      *
      * @return $this
      */
