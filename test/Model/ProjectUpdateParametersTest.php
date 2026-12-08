@@ -320,4 +320,11 @@ class ProjectUpdateParametersTest extends TestCase
     public function testPropertyCldrVersion()
     {
     }
+
+    /**
+     * Test attribute "content_group_id"
+     */
+    public function testPropertyContentGroupId()
+    {
+    }
 }

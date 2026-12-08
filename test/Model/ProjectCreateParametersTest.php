@@ -327,4 +327,11 @@ class ProjectCreateParametersTest extends TestCase
     public function testPropertyPlaceholderStyles()
     {
     }
+
+    /**
+     * Test attribute "content_group_id"
+     */
+    public function testPropertyContentGroupId()
+    {
+    }
 }

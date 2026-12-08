@@ -89,7 +89,8 @@ class ProjectUpdateParameters implements ModelInterface, ArrayAccess
         'smart_suggest_use_glossary' => 'bool',
         'smart_suggest_use_machine_translation' => 'bool',
         'translation_keys_sort_collation' => 'string',
-        'cldr_version' => 'string'
+        'cldr_version' => 'string',
+        'content_group_id' => 'string'
     ];
 
     /**
@@ -132,7 +133,8 @@ class ProjectUpdateParameters implements ModelInterface, ArrayAccess
         'smart_suggest_use_glossary' => null,
         'smart_suggest_use_machine_translation' => null,
         'translation_keys_sort_collation' => null,
-        'cldr_version' => null
+        'cldr_version' => null,
+        'content_group_id' => null
     ];
 
     /**
@@ -196,7 +198,8 @@ class ProjectUpdateParameters implements ModelInterface, ArrayAccess
         'smart_suggest_use_glossary' => 'smart_suggest_use_glossary',
         'smart_suggest_use_machine_translation' => 'smart_suggest_use_machine_translation',
         'translation_keys_sort_collation' => 'translation_keys_sort_collation',
-        'cldr_version' => 'cldr_version'
+        'cldr_version' => 'cldr_version',
+        'content_group_id' => 'content_group_id'
     ];
 
     /**
@@ -239,7 +242,8 @@ class ProjectUpdateParameters implements ModelInterface, ArrayAccess
         'smart_suggest_use_glossary' => 'setSmartSuggestUseGlossary',
         'smart_suggest_use_machine_translation' => 'setSmartSuggestUseMachineTranslation',
         'translation_keys_sort_collation' => 'setTranslationKeysSortCollation',
-        'cldr_version' => 'setCldrVersion'
+        'cldr_version' => 'setCldrVersion',
+        'content_group_id' => 'setContentGroupId'
     ];
 
     /**
@@ -282,7 +286,8 @@ class ProjectUpdateParameters implements ModelInterface, ArrayAccess
         'smart_suggest_use_glossary' => 'getSmartSuggestUseGlossary',
         'smart_suggest_use_machine_translation' => 'getSmartSuggestUseMachineTranslation',
         'translation_keys_sort_collation' => 'getTranslationKeysSortCollation',
-        'cldr_version' => 'getCldrVersion'
+        'cldr_version' => 'getCldrVersion',
+        'content_group_id' => 'getContentGroupId'
     ];
 
     /**
@@ -416,6 +421,7 @@ class ProjectUpdateParameters implements ModelInterface, ArrayAccess
         $this->container['smart_suggest_use_machine_translation'] = isset($data['smart_suggest_use_machine_translation']) ? $data['smart_suggest_use_machine_translation'] : null;
         $this->container['translation_keys_sort_collation'] = isset($data['translation_keys_sort_collation']) ? $data['translation_keys_sort_collation'] : null;
         $this->container['cldr_version'] = isset($data['cldr_version']) ? $data['cldr_version'] : null;
+        $this->container['content_group_id'] = isset($data['content_group_id']) ? $data['content_group_id'] : null;
     }
 
     /**
@@ -1312,6 +1318,30 @@ class ProjectUpdateParameters implements ModelInterface, ArrayAccess
     public function setCldrVersion($cldr_version)
     {
         $this->container['cldr_version'] = $cldr_version;
+
+        return $this;
+    }
+
+    /**
+     * Gets content_group_id
+     *
+     * @return string|null
+     */
+    public function getContentGroupId()
+    {
+        return $this->container['content_group_id'];
+    }
+
+    /**
+     * Sets content_group_id
+     *
+     * @param string|null $content_group_id Identifier of a Content group to connect to this project. Send an empty string to remove the content group. The group must be a user group within the account's organization; system groups are not allowed. Omitting this field leaves the content group unchanged. An unchanged value is not re-verified against Control Hub.
+     *
+     * @return $this
+     */
+    public function setContentGroupId($content_group_id)
+    {
+        $this->container['content_group_id'] = $content_group_id;
 
         return $this;
     }

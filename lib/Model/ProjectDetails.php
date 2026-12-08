@@ -89,7 +89,8 @@ class ProjectDetails implements ModelInterface, ArrayAccess
         'job_locking_enabled' => 'bool',
         'placeholder_styles' => 'string[]',
         'branch' => '\Phrase\Model\Branch',
-        'note' => '\Phrase\Model\Note'
+        'note' => '\Phrase\Model\Note',
+        'content_group_id' => 'string'
     ];
 
     /**
@@ -132,7 +133,8 @@ class ProjectDetails implements ModelInterface, ArrayAccess
         'job_locking_enabled' => null,
         'placeholder_styles' => null,
         'branch' => null,
-        'note' => null
+        'note' => null,
+        'content_group_id' => null
     ];
 
     /**
@@ -196,7 +198,8 @@ class ProjectDetails implements ModelInterface, ArrayAccess
         'job_locking_enabled' => 'job_locking_enabled',
         'placeholder_styles' => 'placeholder_styles',
         'branch' => 'branch',
-        'note' => 'note'
+        'note' => 'note',
+        'content_group_id' => 'content_group_id'
     ];
 
     /**
@@ -239,7 +242,8 @@ class ProjectDetails implements ModelInterface, ArrayAccess
         'job_locking_enabled' => 'setJobLockingEnabled',
         'placeholder_styles' => 'setPlaceholderStyles',
         'branch' => 'setBranch',
-        'note' => 'setNote'
+        'note' => 'setNote',
+        'content_group_id' => 'setContentGroupId'
     ];
 
     /**
@@ -282,7 +286,8 @@ class ProjectDetails implements ModelInterface, ArrayAccess
         'job_locking_enabled' => 'getJobLockingEnabled',
         'placeholder_styles' => 'getPlaceholderStyles',
         'branch' => 'getBranch',
-        'note' => 'getNote'
+        'note' => 'getNote',
+        'content_group_id' => 'getContentGroupId'
     ];
 
     /**
@@ -395,6 +400,7 @@ class ProjectDetails implements ModelInterface, ArrayAccess
         $this->container['placeholder_styles'] = isset($data['placeholder_styles']) ? $data['placeholder_styles'] : null;
         $this->container['branch'] = isset($data['branch']) ? $data['branch'] : null;
         $this->container['note'] = isset($data['note']) ? $data['note'] : null;
+        $this->container['content_group_id'] = isset($data['content_group_id']) ? $data['content_group_id'] : null;
     }
 
     /**
@@ -1274,6 +1280,30 @@ class ProjectDetails implements ModelInterface, ArrayAccess
     public function setNote($note)
     {
         $this->container['note'] = $note;
+
+        return $this;
+    }
+
+    /**
+     * Gets content_group_id
+     *
+     * @return string|null
+     */
+    public function getContentGroupId()
+    {
+        return $this->container['content_group_id'];
+    }
+
+    /**
+     * Sets content_group_id
+     *
+     * @param string|null $content_group_id Identifier of the Content group connected to this project. Returns null when no content group is set. For branch projects, the value is inherited from the main project.
+     *
+     * @return $this
+     */
+    public function setContentGroupId($content_group_id)
+    {
+        $this->container['content_group_id'] = $content_group_id;
 
         return $this;
     }

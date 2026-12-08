@@ -90,7 +90,8 @@ class ProjectCreateParameters implements ModelInterface, ArrayAccess
         'translation_keys_sort_collation' => 'string',
         'default_encoding' => 'string',
         'cldr_version' => 'string',
-        'placeholder_styles' => 'string[]'
+        'placeholder_styles' => 'string[]',
+        'content_group_id' => 'string'
     ];
 
     /**
@@ -134,7 +135,8 @@ class ProjectCreateParameters implements ModelInterface, ArrayAccess
         'translation_keys_sort_collation' => null,
         'default_encoding' => null,
         'cldr_version' => null,
-        'placeholder_styles' => null
+        'placeholder_styles' => null,
+        'content_group_id' => null
     ];
 
     /**
@@ -199,7 +201,8 @@ class ProjectCreateParameters implements ModelInterface, ArrayAccess
         'translation_keys_sort_collation' => 'translation_keys_sort_collation',
         'default_encoding' => 'default_encoding',
         'cldr_version' => 'cldr_version',
-        'placeholder_styles' => 'placeholder_styles'
+        'placeholder_styles' => 'placeholder_styles',
+        'content_group_id' => 'content_group_id'
     ];
 
     /**
@@ -243,7 +246,8 @@ class ProjectCreateParameters implements ModelInterface, ArrayAccess
         'translation_keys_sort_collation' => 'setTranslationKeysSortCollation',
         'default_encoding' => 'setDefaultEncoding',
         'cldr_version' => 'setCldrVersion',
-        'placeholder_styles' => 'setPlaceholderStyles'
+        'placeholder_styles' => 'setPlaceholderStyles',
+        'content_group_id' => 'setContentGroupId'
     ];
 
     /**
@@ -287,7 +291,8 @@ class ProjectCreateParameters implements ModelInterface, ArrayAccess
         'translation_keys_sort_collation' => 'getTranslationKeysSortCollation',
         'default_encoding' => 'getDefaultEncoding',
         'cldr_version' => 'getCldrVersion',
-        'placeholder_styles' => 'getPlaceholderStyles'
+        'placeholder_styles' => 'getPlaceholderStyles',
+        'content_group_id' => 'getContentGroupId'
     ];
 
     /**
@@ -422,6 +427,7 @@ class ProjectCreateParameters implements ModelInterface, ArrayAccess
         $this->container['default_encoding'] = isset($data['default_encoding']) ? $data['default_encoding'] : null;
         $this->container['cldr_version'] = isset($data['cldr_version']) ? $data['cldr_version'] : null;
         $this->container['placeholder_styles'] = isset($data['placeholder_styles']) ? $data['placeholder_styles'] : null;
+        $this->container['content_group_id'] = isset($data['content_group_id']) ? $data['content_group_id'] : null;
     }
 
     /**
@@ -1345,6 +1351,30 @@ class ProjectCreateParameters implements ModelInterface, ArrayAccess
     public function setPlaceholderStyles($placeholder_styles)
     {
         $this->container['placeholder_styles'] = $placeholder_styles;
+
+        return $this;
+    }
+
+    /**
+     * Gets content_group_id
+     *
+     * @return string|null
+     */
+    public function getContentGroupId()
+    {
+        return $this->container['content_group_id'];
+    }
+
+    /**
+     * Sets content_group_id
+     *
+     * @param string|null $content_group_id Identifier of a Content group to connect to this project. The group must be a user group within the account's organization; system groups are not allowed. Omit to create the project without a content group.
+     *
+     * @return $this
+     */
+    public function setContentGroupId($content_group_id)
+    {
+        $this->container['content_group_id'] = $content_group_id;
 
         return $this;
     }

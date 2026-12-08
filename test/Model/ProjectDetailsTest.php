@@ -320,4 +320,11 @@ class ProjectDetailsTest extends TestCase
     public function testPropertyNote()
     {
     }
+
+    /**
+     * Test attribute "content_group_id"
+     */
+    public function testPropertyContentGroupId()
+    {
+    }
 }
