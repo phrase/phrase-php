@@ -57,6 +57,7 @@ class RepoSyncUpdateParameters implements ModelInterface, ArrayAccess
     protected static $openAPITypes = [
         'name' => 'string',
         'owner_id' => 'string',
+        'access_token' => 'string',
         'export_triggers' => 'string[]',
         'export_schedule' => '\Phrase\Model\RepoSyncUpdateParametersExportSchedule'
     ];
@@ -69,6 +70,7 @@ class RepoSyncUpdateParameters implements ModelInterface, ArrayAccess
     protected static $openAPIFormats = [
         'name' => null,
         'owner_id' => null,
+        'access_token' => null,
         'export_triggers' => null,
         'export_schedule' => null
     ];
@@ -102,6 +104,7 @@ class RepoSyncUpdateParameters implements ModelInterface, ArrayAccess
     protected static $attributeMap = [
         'name' => 'name',
         'owner_id' => 'owner_id',
+        'access_token' => 'access_token',
         'export_triggers' => 'export_triggers',
         'export_schedule' => 'export_schedule'
     ];
@@ -114,6 +117,7 @@ class RepoSyncUpdateParameters implements ModelInterface, ArrayAccess
     protected static $setters = [
         'name' => 'setName',
         'owner_id' => 'setOwnerId',
+        'access_token' => 'setAccessToken',
         'export_triggers' => 'setExportTriggers',
         'export_schedule' => 'setExportSchedule'
     ];
@@ -126,6 +130,7 @@ class RepoSyncUpdateParameters implements ModelInterface, ArrayAccess
     protected static $getters = [
         'name' => 'getName',
         'owner_id' => 'getOwnerId',
+        'access_token' => 'getAccessToken',
         'export_triggers' => 'getExportTriggers',
         'export_schedule' => 'getExportSchedule'
     ];
@@ -209,6 +214,7 @@ class RepoSyncUpdateParameters implements ModelInterface, ArrayAccess
     {
         $this->container['name'] = isset($data['name']) ? $data['name'] : null;
         $this->container['owner_id'] = isset($data['owner_id']) ? $data['owner_id'] : null;
+        $this->container['access_token'] = isset($data['access_token']) ? $data['access_token'] : null;
         $this->container['export_triggers'] = isset($data['export_triggers']) ? $data['export_triggers'] : null;
         $this->container['export_schedule'] = isset($data['export_schedule']) ? $data['export_schedule'] : null;
     }
@@ -281,6 +287,30 @@ class RepoSyncUpdateParameters implements ModelInterface, ArrayAccess
     public function setOwnerId($owner_id)
     {
         $this->container['owner_id'] = $owner_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets access_token
+     *
+     * @return string|null
+     */
+    public function getAccessToken()
+    {
+        return $this->container['access_token'];
+    }
+
+    /**
+     * Sets access_token
+     *
+     * @param string|null $access_token New access token for the sync. Only accepted for syncs that connect via a personal or self-hosted access token. The new token must be able to access the same repository the sync is already configured for. Never returned in the response.
+     *
+     * @return $this
+     */
+    public function setAccessToken($access_token)
+    {
+        $this->container['access_token'] = $access_token;
 
         return $this;
     }

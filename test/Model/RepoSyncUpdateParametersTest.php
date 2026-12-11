@@ -91,6 +91,13 @@ class RepoSyncUpdateParametersTest extends TestCase
     }
 
     /**
+     * Test attribute "access_token"
+     */
+    public function testPropertyAccessToken()
+    {
+    }
+
+    /**
      * Test attribute "export_triggers"
      */
     public function testPropertyExportTriggers()
