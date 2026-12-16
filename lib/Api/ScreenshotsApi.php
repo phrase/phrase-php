@@ -122,8 +122,8 @@ class ScreenshotsApi
      * @param  \SplFileObject $filename Image file to upload. Accepted formats are JPEG (jpg/jpeg), GIF, and PNG. Maximum file size is 10 MB. Submitting an unsupported format or a file exceeding the size limit returns 422. (required)
      * @param  string $x_phrase_app_otp Two-Factor-Authentication token (optional) (optional)
      * @param  string $branch specify the branch to use (optional)
-     * @param  string $name Display name for the screenshot. Must be unique within the project (case-insensitive). When omitted, the name is derived from the uploaded filename. (optional)
-     * @param  string $description Optional free-text description of the screenshot. (optional)
+     * @param  string $name Display name of the screenshot. Must be unique within the project (case-insensitive). When omitted, the name is derived from the uploaded filename. (optional)
+     * @param  string $description Description of the screenshot. Optional. (optional)
      *
      * @throws \Phrase\ApiException on non-2xx response
      * @throws \InvalidArgumentException
@@ -144,8 +144,8 @@ class ScreenshotsApi
      * @param  \SplFileObject $filename Image file to upload. Accepted formats are JPEG (jpg/jpeg), GIF, and PNG. Maximum file size is 10 MB. Submitting an unsupported format or a file exceeding the size limit returns 422. (required)
      * @param  string $x_phrase_app_otp Two-Factor-Authentication token (optional) (optional)
      * @param  string $branch specify the branch to use (optional)
-     * @param  string $name Display name for the screenshot. Must be unique within the project (case-insensitive). When omitted, the name is derived from the uploaded filename. (optional)
-     * @param  string $description Optional free-text description of the screenshot. (optional)
+     * @param  string $name Display name of the screenshot. Must be unique within the project (case-insensitive). When omitted, the name is derived from the uploaded filename. (optional)
+     * @param  string $description Description of the screenshot. Optional. (optional)
      *
      * @throws \Phrase\ApiException on non-2xx response
      * @throws \InvalidArgumentException
@@ -257,8 +257,8 @@ class ScreenshotsApi
      * @param  \SplFileObject $filename Image file to upload. Accepted formats are JPEG (jpg/jpeg), GIF, and PNG. Maximum file size is 10 MB. Submitting an unsupported format or a file exceeding the size limit returns 422. (required)
      * @param  string $x_phrase_app_otp Two-Factor-Authentication token (optional) (optional)
      * @param  string $branch specify the branch to use (optional)
-     * @param  string $name Display name for the screenshot. Must be unique within the project (case-insensitive). When omitted, the name is derived from the uploaded filename. (optional)
-     * @param  string $description Optional free-text description of the screenshot. (optional)
+     * @param  string $name Display name of the screenshot. Must be unique within the project (case-insensitive). When omitted, the name is derived from the uploaded filename. (optional)
+     * @param  string $description Description of the screenshot. Optional. (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
@@ -282,8 +282,8 @@ class ScreenshotsApi
      * @param  \SplFileObject $filename Image file to upload. Accepted formats are JPEG (jpg/jpeg), GIF, and PNG. Maximum file size is 10 MB. Submitting an unsupported format or a file exceeding the size limit returns 422. (required)
      * @param  string $x_phrase_app_otp Two-Factor-Authentication token (optional) (optional)
      * @param  string $branch specify the branch to use (optional)
-     * @param  string $name Display name for the screenshot. Must be unique within the project (case-insensitive). When omitted, the name is derived from the uploaded filename. (optional)
-     * @param  string $description Optional free-text description of the screenshot. (optional)
+     * @param  string $name Display name of the screenshot. Must be unique within the project (case-insensitive). When omitted, the name is derived from the uploaded filename. (optional)
+     * @param  string $description Description of the screenshot. Optional. (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
@@ -334,8 +334,8 @@ class ScreenshotsApi
      * @param  \SplFileObject $filename Image file to upload. Accepted formats are JPEG (jpg/jpeg), GIF, and PNG. Maximum file size is 10 MB. Submitting an unsupported format or a file exceeding the size limit returns 422. (required)
      * @param  string $x_phrase_app_otp Two-Factor-Authentication token (optional) (optional)
      * @param  string $branch specify the branch to use (optional)
-     * @param  string $name Display name for the screenshot. Must be unique within the project (case-insensitive). When omitted, the name is derived from the uploaded filename. (optional)
-     * @param  string $description Optional free-text description of the screenshot. (optional)
+     * @param  string $name Display name of the screenshot. Must be unique within the project (case-insensitive). When omitted, the name is derived from the uploaded filename. (optional)
+     * @param  string $description Description of the screenshot. Optional. (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request

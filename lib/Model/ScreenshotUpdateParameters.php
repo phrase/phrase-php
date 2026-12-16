@@ -257,7 +257,7 @@ class ScreenshotUpdateParameters implements ModelInterface, ArrayAccess
     /**
      * Sets name
      *
-     * @param string|null $name Name of the screenshot
+     * @param string|null $name Display name of the screenshot. Must be unique within the project (case-insensitive). Must not be empty. Omit to leave unchanged.
      *
      * @return $this
      */
@@ -305,7 +305,7 @@ class ScreenshotUpdateParameters implements ModelInterface, ArrayAccess
     /**
      * Sets filename
      *
-     * @param \SplFileObject|null $filename Screenshot file
+     * @param \SplFileObject|null $filename Ignored. The image file of an existing screenshot cannot be changed; delete the screenshot and create a new one instead.
      *
      * @return $this
      */

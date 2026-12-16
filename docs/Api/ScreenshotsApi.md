@@ -39,8 +39,8 @@ $project_id = 'project_id_example'; // string | Project ID
 $filename = "/path/to/file.txt"; // \SplFileObject | Image file to upload. Accepted formats are JPEG (jpg/jpeg), GIF, and PNG. Maximum file size is 10 MB. Submitting an unsupported format or a file exceeding the size limit returns 422.
 $x_phrase_app_otp = 'x_phrase_app_otp_example'; // string | Two-Factor-Authentication token (optional)
 $branch = 'branch_example'; // string | specify the branch to use
-$name = 'name_example'; // string | Display name for the screenshot. Must be unique within the project (case-insensitive). When omitted, the name is derived from the uploaded filename.
-$description = 'description_example'; // string | Optional free-text description of the screenshot.
+$name = 'name_example'; // string | Display name of the screenshot. Must be unique within the project (case-insensitive). When omitted, the name is derived from the uploaded filename.
+$description = 'description_example'; // string | Description of the screenshot. Optional.
 
 try {
     $result = $apiInstance->screenshotCreate($project_id, $filename, $x_phrase_app_otp, $branch, $name, $description);
@@ -60,8 +60,8 @@ Name | Type | Description  | Notes
  **filename** | **\SplFileObject****\SplFileObject**| Image file to upload. Accepted formats are JPEG (jpg/jpeg), GIF, and PNG. Maximum file size is 10 MB. Submitting an unsupported format or a file exceeding the size limit returns 422. |
  **x_phrase_app_otp** | **string**| Two-Factor-Authentication token (optional) | [optional]
  **branch** | **string**| specify the branch to use | [optional]
- **name** | **string**| Display name for the screenshot. Must be unique within the project (case-insensitive). When omitted, the name is derived from the uploaded filename. | [optional]
- **description** | **string**| Optional free-text description of the screenshot. | [optional]
+ **name** | **string**| Display name of the screenshot. Must be unique within the project (case-insensitive). When omitted, the name is derived from the uploaded filename. | [optional]
+ **description** | **string**| Description of the screenshot. Optional. | [optional]
 
 ### Return type
 
@@ -216,7 +216,7 @@ Name | Type | Description  | Notes
 
 Update a screenshot
 
-Update an existing screenshot.
+Updates the name or description of an existing screenshot. Omitted fields stay unchanged. The image file and the screenshot markers cannot be changed through this endpoint; to replace the image, delete the screenshot and create a new one. The name must be unique within the project (case-insensitive).
 
 ### Example
 
