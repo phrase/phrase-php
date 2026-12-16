@@ -304,7 +304,7 @@ class RepoSyncUpdateParameters implements ModelInterface, ArrayAccess
     /**
      * Sets access_token
      *
-     * @param string|null $access_token New access token for the sync. Only accepted for syncs that connect via a personal or self-hosted access token. The new token must be able to access the same repository the sync is already configured for. Never returned in the response.
+     * @param string|null $access_token Replaces the stored git provider access token. Only accepted for syncs that connect via a personal or self-hosted access token; returns `422` for syncs using other authentication methods. The new token must be able to access the same repository the sync is already configured for. When the request is authenticated via the `access_token` query or body parameter, this field is not applied and the stored token remains unchanged. Never returned in the response.
      *
      * @return $this
      */

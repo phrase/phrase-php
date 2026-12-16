@@ -581,7 +581,7 @@ class RepoSyncCreateParameters implements ModelInterface, ArrayAccess
     /**
      * Sets access_token
      *
-     * @param string|null $access_token Personal access token for the Git provider. Required when `connection_type` is `token` or `self_hosted`. Not used for `github_app`.
+     * @param string|null $access_token Personal access token for the git provider. Required when `connection_type` is `token` or `self_hosted`; not used for `github_app`. Accepted only when the request is authenticated via an `Authorization: Bearer` header or HTTP Basic credentials. When the request is authenticated via the `access_token` query or body parameter, this field is not accepted and the request returns `422`.
      *
      * @return $this
      */
