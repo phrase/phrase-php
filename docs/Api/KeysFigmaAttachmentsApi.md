@@ -79,7 +79,7 @@ void (empty response body)
 
 Detach the Figma attachment from a key
 
-Detach the Figma attachment from a key
+Detach the Figma attachment from a key.
 
 ### Example
 
@@ -132,7 +132,7 @@ void (empty response body)
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: Not defined
+- **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../../README.md#documentation-for-models)
