@@ -119,6 +119,7 @@ docs/Model/Error.md
 docs/Model/ErrorError.md
 docs/Model/FigmaAttachment.md
 docs/Model/FigmaAttachmentCreateParameters.md
+docs/Model/FigmaAttachmentKeysCreateParameters.md
 docs/Model/FigmaAttachmentUpdateParameters.md
 docs/Model/Format.md
 docs/Model/Glossary.md
@@ -440,6 +441,7 @@ lib/Model/Error.php
 lib/Model/ErrorError.php
 lib/Model/FigmaAttachment.php
 lib/Model/FigmaAttachmentCreateParameters.php
+lib/Model/FigmaAttachmentKeysCreateParameters.php
 lib/Model/FigmaAttachmentUpdateParameters.php
 lib/Model/Format.php
 lib/Model/Glossary.php
@@ -756,6 +758,7 @@ test/Model/DocumentTest.php
 test/Model/ErrorErrorTest.php
 test/Model/ErrorTest.php
 test/Model/FigmaAttachmentCreateParametersTest.php
+test/Model/FigmaAttachmentKeysCreateParametersTest.php
 test/Model/FigmaAttachmentTest.php
 test/Model/FigmaAttachmentUpdateParametersTest.php
 test/Model/FormatTest.php

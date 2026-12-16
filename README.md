@@ -507,6 +507,7 @@ Class | Method | HTTP request | Description
  - [ErrorError](docs/Model/ErrorError.md)
  - [FigmaAttachment](docs/Model/FigmaAttachment.md)
  - [FigmaAttachmentCreateParameters](docs/Model/FigmaAttachmentCreateParameters.md)
+ - [FigmaAttachmentKeysCreateParameters](docs/Model/FigmaAttachmentKeysCreateParameters.md)
  - [FigmaAttachmentUpdateParameters](docs/Model/FigmaAttachmentUpdateParameters.md)
  - [Format](docs/Model/Format.md)
  - [Glossary](docs/Model/Glossary.md)

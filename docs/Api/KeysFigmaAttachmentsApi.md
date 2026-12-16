@@ -11,11 +11,11 @@ Method | HTTP request | Description
 
 ## figmaAttachmentAttachToKey
 
-> figmaAttachmentAttachToKey($project_id, $figma_attachment_id, $id, $x_phrase_app_otp, $branch)
+> figmaAttachmentAttachToKey($project_id, $figma_attachment_id, $figma_attachment_keys_create_parameters, $x_phrase_app_otp)
 
 Attach the Figma attachment to a key
 
-Attach the Figma attachment to a key
+Attach the Figma attachment to a key.
 
 ### Example
 
@@ -34,12 +34,11 @@ $apiInstance = new Phrase\Api\KeysFigmaAttachmentsApi(
 );
 $project_id = 'project_id_example'; // string | Project ID
 $figma_attachment_id = 'figma_attachment_id_example'; // string | Figma attachment ID
-$id = 'id_example'; // string | ID
+$figma_attachment_keys_create_parameters = new \Phrase\Model\FigmaAttachmentKeysCreateParameters(); // \Phrase\Model\FigmaAttachmentKeysCreateParameters | 
 $x_phrase_app_otp = 'x_phrase_app_otp_example'; // string | Two-Factor-Authentication token (optional)
-$branch = my-feature-branch; // string | specify the branch to use
 
 try {
-    $apiInstance->figmaAttachmentAttachToKey($project_id, $figma_attachment_id, $id, $x_phrase_app_otp, $branch);
+    $apiInstance->figmaAttachmentAttachToKey($project_id, $figma_attachment_id, $figma_attachment_keys_create_parameters, $x_phrase_app_otp);
 } catch (Exception $e) {
     echo 'Exception when calling KeysFigmaAttachmentsApi->figmaAttachmentAttachToKey: ', $e->getMessage(), PHP_EOL;
 }
@@ -53,9 +52,8 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **project_id** | **string**| Project ID |
  **figma_attachment_id** | **string**| Figma attachment ID |
- **id** | **string**| ID |
+ **figma_attachment_keys_create_parameters** | [**\Phrase\Model\FigmaAttachmentKeysCreateParameters**](../Model/FigmaAttachmentKeysCreateParameters.md)|  |
  **x_phrase_app_otp** | **string**| Two-Factor-Authentication token (optional) | [optional]
- **branch** | **string**| specify the branch to use | [optional]
 
 ### Return type
 
@@ -67,8 +65,8 @@ void (empty response body)
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
-- **Accept**: Not defined
+- **Content-Type**: application/json
+- **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../../README.md#documentation-for-models)

@@ -120,17 +120,16 @@ class KeysFigmaAttachmentsApi
      *
      * @param  string $project_id Project ID (required)
      * @param  string $figma_attachment_id Figma attachment ID (required)
-     * @param  string $id ID (required)
+     * @param  \Phrase\Model\FigmaAttachmentKeysCreateParameters $figma_attachment_keys_create_parameters figma_attachment_keys_create_parameters (required)
      * @param  string $x_phrase_app_otp Two-Factor-Authentication token (optional) (optional)
-     * @param  string $branch specify the branch to use (optional)
      *
      * @throws \Phrase\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return void
      */
-    public function figmaAttachmentAttachToKey($project_id, $figma_attachment_id, $id, $x_phrase_app_otp = null, $branch = null)
+    public function figmaAttachmentAttachToKey($project_id, $figma_attachment_id, $figma_attachment_keys_create_parameters, $x_phrase_app_otp = null)
     {
-        $this->figmaAttachmentAttachToKeyWithHttpInfo($project_id, $figma_attachment_id, $id, $x_phrase_app_otp, $branch);
+        $this->figmaAttachmentAttachToKeyWithHttpInfo($project_id, $figma_attachment_id, $figma_attachment_keys_create_parameters, $x_phrase_app_otp);
     }
 
     /**
@@ -140,17 +139,16 @@ class KeysFigmaAttachmentsApi
      *
      * @param  string $project_id Project ID (required)
      * @param  string $figma_attachment_id Figma attachment ID (required)
-     * @param  string $id ID (required)
+     * @param  \Phrase\Model\FigmaAttachmentKeysCreateParameters $figma_attachment_keys_create_parameters (required)
      * @param  string $x_phrase_app_otp Two-Factor-Authentication token (optional) (optional)
-     * @param  string $branch specify the branch to use (optional)
      *
      * @throws \Phrase\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of null, HTTP status code, HTTP response headers (array of strings)
      */
-    public function figmaAttachmentAttachToKeyWithHttpInfo($project_id, $figma_attachment_id, $id, $x_phrase_app_otp = null, $branch = null)
+    public function figmaAttachmentAttachToKeyWithHttpInfo($project_id, $figma_attachment_id, $figma_attachment_keys_create_parameters, $x_phrase_app_otp = null)
     {
-        $request = $this->figmaAttachmentAttachToKeyRequest($project_id, $figma_attachment_id, $id, $x_phrase_app_otp, $branch);
+        $request = $this->figmaAttachmentAttachToKeyRequest($project_id, $figma_attachment_id, $figma_attachment_keys_create_parameters, $x_phrase_app_otp);
 
         try {
             $options = $this->createHttpClientOption();
@@ -184,6 +182,14 @@ class KeysFigmaAttachmentsApi
 
         } catch (ApiException $e) {
             switch ($e->getCode()) {
+                case 422:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Phrase\Model\DocumentDelete422Response',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
             }
             throw $e;
         }
@@ -196,16 +202,15 @@ class KeysFigmaAttachmentsApi
      *
      * @param  string $project_id Project ID (required)
      * @param  string $figma_attachment_id Figma attachment ID (required)
-     * @param  string $id ID (required)
+     * @param  \Phrase\Model\FigmaAttachmentKeysCreateParameters $figma_attachment_keys_create_parameters (required)
      * @param  string $x_phrase_app_otp Two-Factor-Authentication token (optional) (optional)
-     * @param  string $branch specify the branch to use (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function figmaAttachmentAttachToKeyAsync($project_id, $figma_attachment_id, $id, $x_phrase_app_otp = null, $branch = null)
+    public function figmaAttachmentAttachToKeyAsync($project_id, $figma_attachment_id, $figma_attachment_keys_create_parameters, $x_phrase_app_otp = null)
     {
-        return $this->figmaAttachmentAttachToKeyAsyncWithHttpInfo($project_id, $figma_attachment_id, $id, $x_phrase_app_otp, $branch)
+        return $this->figmaAttachmentAttachToKeyAsyncWithHttpInfo($project_id, $figma_attachment_id, $figma_attachment_keys_create_parameters, $x_phrase_app_otp)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -220,17 +225,16 @@ class KeysFigmaAttachmentsApi
      *
      * @param  string $project_id Project ID (required)
      * @param  string $figma_attachment_id Figma attachment ID (required)
-     * @param  string $id ID (required)
+     * @param  \Phrase\Model\FigmaAttachmentKeysCreateParameters $figma_attachment_keys_create_parameters (required)
      * @param  string $x_phrase_app_otp Two-Factor-Authentication token (optional) (optional)
-     * @param  string $branch specify the branch to use (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function figmaAttachmentAttachToKeyAsyncWithHttpInfo($project_id, $figma_attachment_id, $id, $x_phrase_app_otp = null, $branch = null)
+    public function figmaAttachmentAttachToKeyAsyncWithHttpInfo($project_id, $figma_attachment_id, $figma_attachment_keys_create_parameters, $x_phrase_app_otp = null)
     {
         $returnType = '';
-        $request = $this->figmaAttachmentAttachToKeyRequest($project_id, $figma_attachment_id, $id, $x_phrase_app_otp, $branch);
+        $request = $this->figmaAttachmentAttachToKeyRequest($project_id, $figma_attachment_id, $figma_attachment_keys_create_parameters, $x_phrase_app_otp);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -260,14 +264,13 @@ class KeysFigmaAttachmentsApi
      *
      * @param  string $project_id Project ID (required)
      * @param  string $figma_attachment_id Figma attachment ID (required)
-     * @param  string $id ID (required)
+     * @param  \Phrase\Model\FigmaAttachmentKeysCreateParameters $figma_attachment_keys_create_parameters (required)
      * @param  string $x_phrase_app_otp Two-Factor-Authentication token (optional) (optional)
-     * @param  string $branch specify the branch to use (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    protected function figmaAttachmentAttachToKeyRequest($project_id, $figma_attachment_id, $id, $x_phrase_app_otp = null, $branch = null)
+    protected function figmaAttachmentAttachToKeyRequest($project_id, $figma_attachment_id, $figma_attachment_keys_create_parameters, $x_phrase_app_otp = null)
     {
         // verify the required parameter 'project_id' is set
         if ($project_id === null || (is_array($project_id) && count($project_id) === 0)) {
@@ -281,10 +284,10 @@ class KeysFigmaAttachmentsApi
                 'Missing the required parameter $figma_attachment_id when calling figmaAttachmentAttachToKey'
             );
         }
-        // verify the required parameter 'id' is set
-        if ($id === null || (is_array($id) && count($id) === 0)) {
+        // verify the required parameter 'figma_attachment_keys_create_parameters' is set
+        if ($figma_attachment_keys_create_parameters === null || (is_array($figma_attachment_keys_create_parameters) && count($figma_attachment_keys_create_parameters) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $id when calling figmaAttachmentAttachToKey'
+                'Missing the required parameter $figma_attachment_keys_create_parameters when calling figmaAttachmentAttachToKey'
             );
         }
 
@@ -295,17 +298,6 @@ class KeysFigmaAttachmentsApi
         $httpBody = '';
         $multipart = false;
 
-        // query params
-        if ($branch !== null) {
-            if('form' === 'form' && is_array($branch)) {
-                foreach($branch as $key => $value) {
-                    $queryParams[$key] = $value;
-                }
-            }
-            else {
-                $queryParams['branch'] = $branch;
-            }
-        }
 
         // header params
         if ($x_phrase_app_otp !== null) {
@@ -328,26 +320,21 @@ class KeysFigmaAttachmentsApi
                 $resourcePath
             );
         }
-        // path params
-        if ($id !== null) {
-            $resourcePath = str_replace(
-                '{' . 'id' . '}',
-                ObjectSerializer::toPathValue($id),
-                $resourcePath
-            );
-        }
 
         // body params
         $_tempBody = null;
+        if (isset($figma_attachment_keys_create_parameters)) {
+            $_tempBody = $figma_attachment_keys_create_parameters;
+        }
 
         if ($multipart) {
             $headers = $this->headerSelector->selectHeadersForMultipart(
-                []
+                ['application/json']
             );
         } else {
             $headers = $this->headerSelector->selectHeaders(
-                [],
-                []
+                ['application/json'],
+                ['application/json']
             );
         }
 
