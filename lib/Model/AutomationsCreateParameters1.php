@@ -62,6 +62,7 @@ class AutomationsCreateParameters1 implements ModelInterface, ArrayAccess
         'status_filters' => 'string[]',
         'tags' => 'string[]',
         'cron_schedule' => 'string',
+        'minimum_key_count' => 'int',
         'time_zone' => 'string',
         'job_owner_id' => 'string',
         'include_only_updated_locales' => 'bool',
@@ -81,6 +82,7 @@ class AutomationsCreateParameters1 implements ModelInterface, ArrayAccess
         'status_filters' => null,
         'tags' => null,
         'cron_schedule' => null,
+        'minimum_key_count' => null,
         'time_zone' => null,
         'job_owner_id' => null,
         'include_only_updated_locales' => null,
@@ -121,6 +123,7 @@ class AutomationsCreateParameters1 implements ModelInterface, ArrayAccess
         'status_filters' => 'status_filters',
         'tags' => 'tags',
         'cron_schedule' => 'cron_schedule',
+        'minimum_key_count' => 'minimum_key_count',
         'time_zone' => 'time_zone',
         'job_owner_id' => 'job_owner_id',
         'include_only_updated_locales' => 'include_only_updated_locales',
@@ -140,6 +143,7 @@ class AutomationsCreateParameters1 implements ModelInterface, ArrayAccess
         'status_filters' => 'setStatusFilters',
         'tags' => 'setTags',
         'cron_schedule' => 'setCronSchedule',
+        'minimum_key_count' => 'setMinimumKeyCount',
         'time_zone' => 'setTimeZone',
         'job_owner_id' => 'setJobOwnerId',
         'include_only_updated_locales' => 'setIncludeOnlyUpdatedLocales',
@@ -159,6 +163,7 @@ class AutomationsCreateParameters1 implements ModelInterface, ArrayAccess
         'status_filters' => 'getStatusFilters',
         'tags' => 'getTags',
         'cron_schedule' => 'getCronSchedule',
+        'minimum_key_count' => 'getMinimumKeyCount',
         'time_zone' => 'getTimeZone',
         'job_owner_id' => 'getJobOwnerId',
         'include_only_updated_locales' => 'getIncludeOnlyUpdatedLocales',
@@ -208,6 +213,7 @@ class AutomationsCreateParameters1 implements ModelInterface, ArrayAccess
 
     const TRIGGER_SCHEDULE = 'schedule';
     const TRIGGER_UPLOAD = 'upload';
+    const TRIGGER_UPLOAD_BATCH = 'upload_batch';
     const STATUS_FILTERS_UNVERIFIED = 'unverified';
     const STATUS_FILTERS_UNTRANSLATED = 'untranslated';
     const STATUS_FILTERS_READY_FOR_REVIEW = 'ready_for_review';
@@ -224,6 +230,7 @@ class AutomationsCreateParameters1 implements ModelInterface, ArrayAccess
         return [
             self::TRIGGER_SCHEDULE,
             self::TRIGGER_UPLOAD,
+            self::TRIGGER_UPLOAD_BATCH,
         ];
     }
     
@@ -264,6 +271,7 @@ class AutomationsCreateParameters1 implements ModelInterface, ArrayAccess
         $this->container['status_filters'] = isset($data['status_filters']) ? $data['status_filters'] : null;
         $this->container['tags'] = isset($data['tags']) ? $data['tags'] : null;
         $this->container['cron_schedule'] = isset($data['cron_schedule']) ? $data['cron_schedule'] : null;
+        $this->container['minimum_key_count'] = isset($data['minimum_key_count']) ? $data['minimum_key_count'] : null;
         $this->container['time_zone'] = isset($data['time_zone']) ? $data['time_zone'] : null;
         $this->container['job_owner_id'] = isset($data['job_owner_id']) ? $data['job_owner_id'] : null;
         $this->container['include_only_updated_locales'] = isset($data['include_only_updated_locales']) ? $data['include_only_updated_locales'] : null;
@@ -279,12 +287,6 @@ class AutomationsCreateParameters1 implements ModelInterface, ArrayAccess
     {
         $invalidProperties = [];
 
-        if ($this->container['name'] === null) {
-            $invalidProperties[] = "'name' can't be null";
-        }
-        if ($this->container['trigger'] === null) {
-            $invalidProperties[] = "'trigger' can't be null";
-        }
         $allowedValues = $this->getTriggerAllowableValues();
         if (!is_null($this->container['trigger']) && !in_array($this->container['trigger'], $allowedValues, true)) {
             $invalidProperties[] = sprintf(
@@ -293,12 +295,14 @@ class AutomationsCreateParameters1 implements ModelInterface, ArrayAccess
             );
         }
 
-        if ($this->container['project_ids'] === null) {
-            $invalidProperties[] = "'project_ids' can't be null";
+        if (!is_null($this->container['minimum_key_count']) && ($this->container['minimum_key_count'] > 500000)) {
+            $invalidProperties[] = "invalid value for 'minimum_key_count', must be smaller than or equal to 500000.";
         }
-        if ($this->container['status_filters'] === null) {
-            $invalidProperties[] = "'status_filters' can't be null";
+
+        if (!is_null($this->container['minimum_key_count']) && ($this->container['minimum_key_count'] < 1)) {
+            $invalidProperties[] = "invalid value for 'minimum_key_count', must be bigger than or equal to 1.";
         }
+
         return $invalidProperties;
     }
 
@@ -317,7 +321,7 @@ class AutomationsCreateParameters1 implements ModelInterface, ArrayAccess
     /**
      * Gets name
      *
-     * @return string
+     * @return string|null
      */
     public function getName()
     {
@@ -327,7 +331,7 @@ class AutomationsCreateParameters1 implements ModelInterface, ArrayAccess
     /**
      * Sets name
      *
-     * @param string $name name of the automation
+     * @param string|null $name name of the automation
      *
      * @return $this
      */
@@ -341,7 +345,7 @@ class AutomationsCreateParameters1 implements ModelInterface, ArrayAccess
     /**
      * Gets trigger
      *
-     * @return string
+     * @return string|null
      */
     public function getTrigger()
     {
@@ -351,14 +355,14 @@ class AutomationsCreateParameters1 implements ModelInterface, ArrayAccess
     /**
      * Sets trigger
      *
-     * @param string $trigger trigger
+     * @param string|null $trigger trigger
      *
      * @return $this
      */
     public function setTrigger($trigger)
     {
         $allowedValues = $this->getTriggerAllowableValues();
-        if (!in_array($trigger, $allowedValues, true)) {
+        if (!is_null($trigger) && !in_array($trigger, $allowedValues, true)) {
             throw new \InvalidArgumentException(
                 sprintf(
                     "Invalid value for 'trigger', must be one of '%s'",
@@ -374,7 +378,7 @@ class AutomationsCreateParameters1 implements ModelInterface, ArrayAccess
     /**
      * Gets project_ids
      *
-     * @return string[]
+     * @return string[]|null
      */
     public function getProjectIds()
     {
@@ -384,7 +388,7 @@ class AutomationsCreateParameters1 implements ModelInterface, ArrayAccess
     /**
      * Sets project_ids
      *
-     * @param string[] $project_ids List of project IDs to associate with the automation. Providing more than one project ID requires the `advanced_job_automation` plan feature; accounts without this feature receive a 422 response with error field `project_ids`.
+     * @param string[]|null $project_ids List of project IDs to associate with the automation. Providing more than one project ID requires the `advanced_job_automation` plan feature; accounts without this feature receive a 422 response with error field `project_ids`.
      *
      * @return $this
      */
@@ -422,7 +426,7 @@ class AutomationsCreateParameters1 implements ModelInterface, ArrayAccess
     /**
      * Gets status_filters
      *
-     * @return string[]
+     * @return string[]|null
      */
     public function getStatusFilters()
     {
@@ -432,14 +436,14 @@ class AutomationsCreateParameters1 implements ModelInterface, ArrayAccess
     /**
      * Sets status_filters
      *
-     * @param string[] $status_filters translation key statuses used to filter keys that are added to jobs
+     * @param string[]|null $status_filters translation key statuses used to filter keys that are added to jobs
      *
      * @return $this
      */
     public function setStatusFilters($status_filters)
     {
         $allowedValues = $this->getStatusFiltersAllowableValues();
-        if (array_diff($status_filters, $allowedValues)) {
+        if (!is_null($status_filters) && array_diff($status_filters, $allowedValues)) {
             throw new \InvalidArgumentException(
                 sprintf(
                     "Invalid value for 'status_filters', must be one of '%s'",
@@ -496,6 +500,38 @@ class AutomationsCreateParameters1 implements ModelInterface, ArrayAccess
     public function setCronSchedule($cron_schedule)
     {
         $this->container['cron_schedule'] = $cron_schedule;
+
+        return $this;
+    }
+
+    /**
+     * Gets minimum_key_count
+     *
+     * @return int|null
+     */
+    public function getMinimumKeyCount()
+    {
+        return $this->container['minimum_key_count'];
+    }
+
+    /**
+     * Sets minimum_key_count
+     *
+     * @param int|null $minimum_key_count Only for `schedule` automations. A scheduled run that would add fewer keys than this to a job is skipped; its event has `skip_reason: below_minimum_key_count`. Between 1 and 500000. Defaults to 1.
+     *
+     * @return $this
+     */
+    public function setMinimumKeyCount($minimum_key_count)
+    {
+
+        if (!is_null($minimum_key_count) && ($minimum_key_count > 500000)) {
+            throw new \InvalidArgumentException('invalid value for $minimum_key_count when calling AutomationsCreateParameters1., must be smaller than or equal to 500000.');
+        }
+        if (!is_null($minimum_key_count) && ($minimum_key_count < 1)) {
+            throw new \InvalidArgumentException('invalid value for $minimum_key_count when calling AutomationsCreateParameters1., must be bigger than or equal to 1.');
+        }
+
+        $this->container['minimum_key_count'] = $minimum_key_count;
 
         return $this;
     }

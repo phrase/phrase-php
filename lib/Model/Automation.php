@@ -69,7 +69,7 @@ class Automation implements ModelInterface, ArrayAccess
         'tags' => 'string[]',
         'cron_schedule' => 'string',
         'time_zone' => 'string',
-        'account' => '\Phrase\Model\Account',
+        'minimum_key_count' => 'int',
         'created_at' => '\DateTime',
         'updated_at' => '\DateTime'
     ];
@@ -94,7 +94,7 @@ class Automation implements ModelInterface, ArrayAccess
         'tags' => null,
         'cron_schedule' => null,
         'time_zone' => null,
-        'account' => null,
+        'minimum_key_count' => null,
         'created_at' => 'date-time',
         'updated_at' => 'date-time'
     ];
@@ -140,7 +140,7 @@ class Automation implements ModelInterface, ArrayAccess
         'tags' => 'tags',
         'cron_schedule' => 'cron_schedule',
         'time_zone' => 'time_zone',
-        'account' => 'account',
+        'minimum_key_count' => 'minimum_key_count',
         'created_at' => 'created_at',
         'updated_at' => 'updated_at'
     ];
@@ -165,7 +165,7 @@ class Automation implements ModelInterface, ArrayAccess
         'tags' => 'setTags',
         'cron_schedule' => 'setCronSchedule',
         'time_zone' => 'setTimeZone',
-        'account' => 'setAccount',
+        'minimum_key_count' => 'setMinimumKeyCount',
         'created_at' => 'setCreatedAt',
         'updated_at' => 'setUpdatedAt'
     ];
@@ -190,7 +190,7 @@ class Automation implements ModelInterface, ArrayAccess
         'tags' => 'getTags',
         'cron_schedule' => 'getCronSchedule',
         'time_zone' => 'getTimeZone',
-        'account' => 'getAccount',
+        'minimum_key_count' => 'getMinimumKeyCount',
         'created_at' => 'getCreatedAt',
         'updated_at' => 'getUpdatedAt'
     ];
@@ -241,6 +241,7 @@ class Automation implements ModelInterface, ArrayAccess
     const STATUS_ERROR = 'error';
     const TRIGGER_SCHEDULE = 'schedule';
     const TRIGGER_UPLOAD = 'upload';
+    const TRIGGER_UPLOAD_BATCH = 'upload_batch';
     const STATUS_FILTERS_UNVERIFIED = 'unverified';
     const STATUS_FILTERS_UNTRANSLATED = 'untranslated';
     const STATUS_FILTERS_READY_FOR_REVIEW = 'ready_for_review';
@@ -271,6 +272,7 @@ class Automation implements ModelInterface, ArrayAccess
         return [
             self::TRIGGER_SCHEDULE,
             self::TRIGGER_UPLOAD,
+            self::TRIGGER_UPLOAD_BATCH,
         ];
     }
     
@@ -318,7 +320,7 @@ class Automation implements ModelInterface, ArrayAccess
         $this->container['tags'] = isset($data['tags']) ? $data['tags'] : null;
         $this->container['cron_schedule'] = isset($data['cron_schedule']) ? $data['cron_schedule'] : null;
         $this->container['time_zone'] = isset($data['time_zone']) ? $data['time_zone'] : null;
-        $this->container['account'] = isset($data['account']) ? $data['account'] : null;
+        $this->container['minimum_key_count'] = isset($data['minimum_key_count']) ? $data['minimum_key_count'] : null;
         $this->container['created_at'] = isset($data['created_at']) ? $data['created_at'] : null;
         $this->container['updated_at'] = isset($data['updated_at']) ? $data['updated_at'] : null;
     }
@@ -727,25 +729,25 @@ class Automation implements ModelInterface, ArrayAccess
     }
 
     /**
-     * Gets account
+     * Gets minimum_key_count
      *
-     * @return \Phrase\Model\Account|null
+     * @return int|null
      */
-    public function getAccount()
+    public function getMinimumKeyCount()
     {
-        return $this->container['account'];
+        return $this->container['minimum_key_count'];
     }
 
     /**
-     * Sets account
+     * Sets minimum_key_count
      *
-     * @param \Phrase\Model\Account|null $account account
+     * @param int|null $minimum_key_count Minimum number of keys a scheduled run needs to create a job. Only set for `schedule` automations.
      *
      * @return $this
      */
-    public function setAccount($account)
+    public function setMinimumKeyCount($minimum_key_count)
     {
-        $this->container['account'] = $account;
+        $this->container['minimum_key_count'] = $minimum_key_count;
 
         return $this;
     }

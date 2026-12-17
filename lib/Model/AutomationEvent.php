@@ -63,7 +63,8 @@ class AutomationEvent implements ModelInterface, ArrayAccess
         'jobs_created' => 'int',
         'job_ids' => 'string[]',
         'project' => '\Phrase\Model\AutomationEventProject',
-        'details' => 'string'
+        'details' => 'string',
+        'skip_reason' => 'string'
     ];
 
     /**
@@ -80,7 +81,8 @@ class AutomationEvent implements ModelInterface, ArrayAccess
         'jobs_created' => null,
         'job_ids' => null,
         'project' => null,
-        'details' => null
+        'details' => null,
+        'skip_reason' => null
     ];
 
     /**
@@ -118,7 +120,8 @@ class AutomationEvent implements ModelInterface, ArrayAccess
         'jobs_created' => 'jobs_created',
         'job_ids' => 'job_ids',
         'project' => 'project',
-        'details' => 'details'
+        'details' => 'details',
+        'skip_reason' => 'skip_reason'
     ];
 
     /**
@@ -135,7 +138,8 @@ class AutomationEvent implements ModelInterface, ArrayAccess
         'jobs_created' => 'setJobsCreated',
         'job_ids' => 'setJobIds',
         'project' => 'setProject',
-        'details' => 'setDetails'
+        'details' => 'setDetails',
+        'skip_reason' => 'setSkipReason'
     ];
 
     /**
@@ -152,7 +156,8 @@ class AutomationEvent implements ModelInterface, ArrayAccess
         'jobs_created' => 'getJobsCreated',
         'job_ids' => 'getJobIds',
         'project' => 'getProject',
-        'details' => 'getDetails'
+        'details' => 'getDetails',
+        'skip_reason' => 'getSkipReason'
     ];
 
     /**
@@ -203,6 +208,7 @@ class AutomationEvent implements ModelInterface, ArrayAccess
     const TRIGGERED_BY_SCHEDULE = 'schedule';
     const TRIGGERED_BY_UPLOAD = 'upload';
     const TRIGGERED_BY_UPLOAD_BATCH = 'upload_batch';
+    const SKIP_REASON_BELOW_MINIMUM_KEY_COUNT = 'below_minimum_key_count';
     
 
     
@@ -235,6 +241,18 @@ class AutomationEvent implements ModelInterface, ArrayAccess
         ];
     }
     
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getSkipReasonAllowableValues()
+    {
+        return [
+            self::SKIP_REASON_BELOW_MINIMUM_KEY_COUNT,
+        ];
+    }
+    
 
     /**
      * Associative array for storing property values
@@ -260,6 +278,7 @@ class AutomationEvent implements ModelInterface, ArrayAccess
         $this->container['job_ids'] = isset($data['job_ids']) ? $data['job_ids'] : null;
         $this->container['project'] = isset($data['project']) ? $data['project'] : null;
         $this->container['details'] = isset($data['details']) ? $data['details'] : null;
+        $this->container['skip_reason'] = isset($data['skip_reason']) ? $data['skip_reason'] : null;
     }
 
     /**
@@ -283,6 +302,14 @@ class AutomationEvent implements ModelInterface, ArrayAccess
         if (!is_null($this->container['triggered_by']) && !in_array($this->container['triggered_by'], $allowedValues, true)) {
             $invalidProperties[] = sprintf(
                 "invalid value for 'triggered_by', must be one of '%s'",
+                implode("', '", $allowedValues)
+            );
+        }
+
+        $allowedValues = $this->getSkipReasonAllowableValues();
+        if (!is_null($this->container['skip_reason']) && !in_array($this->container['skip_reason'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value for 'skip_reason', must be one of '%s'",
                 implode("', '", $allowedValues)
             );
         }
@@ -532,6 +559,39 @@ class AutomationEvent implements ModelInterface, ArrayAccess
     public function setDetails($details)
     {
         $this->container['details'] = $details;
+
+        return $this;
+    }
+
+    /**
+     * Gets skip_reason
+     *
+     * @return string|null
+     */
+    public function getSkipReason()
+    {
+        return $this->container['skip_reason'];
+    }
+
+    /**
+     * Sets skip_reason
+     *
+     * @param string|null $skip_reason Why a successful run created no job on purpose; null otherwise.
+     *
+     * @return $this
+     */
+    public function setSkipReason($skip_reason)
+    {
+        $allowedValues = $this->getSkipReasonAllowableValues();
+        if (!is_null($skip_reason) && !in_array($skip_reason, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value for 'skip_reason', must be one of '%s'",
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        $this->container['skip_reason'] = $skip_reason;
 
         return $this;
     }

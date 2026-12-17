@@ -126,6 +126,13 @@ class AutomationsCreateParameters1Test extends TestCase
     }
 
     /**
+     * Test attribute "minimum_key_count"
+     */
+    public function testPropertyMinimumKeyCount()
+    {
+    }
+
+    /**
      * Test attribute "time_zone"
      */
     public function testPropertyTimeZone()

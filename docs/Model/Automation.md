@@ -18,7 +18,7 @@ Name | Type | Description | Notes
 **tags** | **string[]** |  | [optional] 
 **cron_schedule** | **string** |  | [optional] 
 **time_zone** | **string** |  | [optional] 
-**account** | [**\Phrase\Model\Account**](Account.md) |  | [optional] 
+**minimum_key_count** | **int** | Minimum number of keys a scheduled run needs to create a job. Only set for &#x60;schedule&#x60; automations. | [optional] 
 **created_at** | **\DateTime** |  | [optional] 
 **updated_at** | **\DateTime** |  | [optional] 
 

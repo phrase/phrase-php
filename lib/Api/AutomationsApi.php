@@ -340,7 +340,7 @@ class AutomationsApi
             );
         }
 
-        $resourcePath = '/accounts/{account_id}/automations/{automation_id}/activate';
+        $resourcePath = '/accounts/{account_id}/automations/{id}/activate';
         $formParams = [];
         $queryParams = [];
         $headerParams = [];
@@ -995,7 +995,7 @@ class AutomationsApi
             );
         }
 
-        $resourcePath = '/accounts/{account_id}/automations/{automation_id}/deactivate';
+        $resourcePath = '/accounts/{account_id}/automations/{id}/deactivate';
         $formParams = [];
         $queryParams = [];
         $headerParams = [];
@@ -1257,7 +1257,7 @@ class AutomationsApi
             );
         }
 
-        $resourcePath = '/accounts/{account_id}/automations/{automation_id}';
+        $resourcePath = '/accounts/{account_id}/automations/{id}';
         $formParams = [];
         $queryParams = [];
         $headerParams = [];
@@ -1567,7 +1567,7 @@ class AutomationsApi
             );
         }
 
-        $resourcePath = '/accounts/{account_id}/automations/{automation_id}';
+        $resourcePath = '/accounts/{account_id}/automations/{id}';
         $formParams = [];
         $queryParams = [];
         $headerParams = [];
@@ -1837,7 +1837,7 @@ class AutomationsApi
             );
         }
 
-        $resourcePath = '/accounts/{account_id}/automations/{automation_id}/trigger';
+        $resourcePath = '/accounts/{account_id}/automations/{id}/trigger';
         $formParams = [];
         $queryParams = [];
         $headerParams = [];
@@ -2178,7 +2178,7 @@ class AutomationsApi
             );
         }
 
-        $resourcePath = '/accounts/{account_id}/automations/{automation_id}';
+        $resourcePath = '/accounts/{account_id}/automations/{id}';
         $formParams = [];
         $queryParams = [];
         $headerParams = [];
@@ -2292,7 +2292,7 @@ class AutomationsApi
      * @param  string $account_id Account ID (required)
      * @param  string $x_phrase_app_otp Two-Factor-Authentication token (optional) (optional)
      * @param  int $page Page number (optional)
-     * @param  int $per_page Limit on the number of objects to be returned, between 1 and 100. 25 by default (optional)
+     * @param  int $per_page Limit on the number of objects to be returned, between 1 and 100. 10 by default (optional)
      *
      * @throws \Phrase\ApiException on non-2xx response
      * @throws \InvalidArgumentException
@@ -2312,7 +2312,7 @@ class AutomationsApi
      * @param  string $account_id Account ID (required)
      * @param  string $x_phrase_app_otp Two-Factor-Authentication token (optional) (optional)
      * @param  int $page Page number (optional)
-     * @param  int $per_page Limit on the number of objects to be returned, between 1 and 100. 25 by default (optional)
+     * @param  int $per_page Limit on the number of objects to be returned, between 1 and 100. 10 by default (optional)
      *
      * @throws \Phrase\ApiException on non-2xx response
      * @throws \InvalidArgumentException
@@ -2403,7 +2403,7 @@ class AutomationsApi
      * @param  string $account_id Account ID (required)
      * @param  string $x_phrase_app_otp Two-Factor-Authentication token (optional) (optional)
      * @param  int $page Page number (optional)
-     * @param  int $per_page Limit on the number of objects to be returned, between 1 and 100. 25 by default (optional)
+     * @param  int $per_page Limit on the number of objects to be returned, between 1 and 100. 10 by default (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
@@ -2426,7 +2426,7 @@ class AutomationsApi
      * @param  string $account_id Account ID (required)
      * @param  string $x_phrase_app_otp Two-Factor-Authentication token (optional) (optional)
      * @param  int $page Page number (optional)
-     * @param  int $per_page Limit on the number of objects to be returned, between 1 and 100. 25 by default (optional)
+     * @param  int $per_page Limit on the number of objects to be returned, between 1 and 100. 10 by default (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
@@ -2476,7 +2476,7 @@ class AutomationsApi
      * @param  string $account_id Account ID (required)
      * @param  string $x_phrase_app_otp Two-Factor-Authentication token (optional) (optional)
      * @param  int $page Page number (optional)
-     * @param  int $per_page Limit on the number of objects to be returned, between 1 and 100. 25 by default (optional)
+     * @param  int $per_page Limit on the number of objects to be returned, between 1 and 100. 10 by default (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request

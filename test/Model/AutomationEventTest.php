@@ -138,4 +138,11 @@ class AutomationEventTest extends TestCase
     public function testPropertyDetails()
     {
     }
+
+    /**
+     * Test attribute "skip_reason"
+     */
+    public function testPropertySkipReason()
+    {
+    }
 }

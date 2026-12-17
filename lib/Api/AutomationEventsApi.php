@@ -121,7 +121,7 @@ class AutomationEventsApi
      * @param  string $account_id Account ID (required)
      * @param  string $x_phrase_app_otp Two-Factor-Authentication token (optional) (optional)
      * @param  int $page Page number (optional)
-     * @param  int $per_page Limit on the number of objects to be returned, between 1 and 100. 25 by default (optional)
+     * @param  int $per_page Limit on the number of objects to be returned, between 1 and 100. 10 by default (optional)
      * @param  string $automation_id Filter events to a single automation by its ID. (optional)
      * @param  string $state Filter events by outcome state. Unrecognized values are ignored. (optional)
      * @param  string $triggered_by Filter events by what triggered the automation run. Unrecognized values are ignored. (optional)
@@ -148,7 +148,7 @@ class AutomationEventsApi
      * @param  string $account_id Account ID (required)
      * @param  string $x_phrase_app_otp Two-Factor-Authentication token (optional) (optional)
      * @param  int $page Page number (optional)
-     * @param  int $per_page Limit on the number of objects to be returned, between 1 and 100. 25 by default (optional)
+     * @param  int $per_page Limit on the number of objects to be returned, between 1 and 100. 10 by default (optional)
      * @param  string $automation_id Filter events to a single automation by its ID. (optional)
      * @param  string $state Filter events by outcome state. Unrecognized values are ignored. (optional)
      * @param  string $triggered_by Filter events by what triggered the automation run. Unrecognized values are ignored. (optional)
@@ -246,7 +246,7 @@ class AutomationEventsApi
      * @param  string $account_id Account ID (required)
      * @param  string $x_phrase_app_otp Two-Factor-Authentication token (optional) (optional)
      * @param  int $page Page number (optional)
-     * @param  int $per_page Limit on the number of objects to be returned, between 1 and 100. 25 by default (optional)
+     * @param  int $per_page Limit on the number of objects to be returned, between 1 and 100. 10 by default (optional)
      * @param  string $automation_id Filter events to a single automation by its ID. (optional)
      * @param  string $state Filter events by outcome state. Unrecognized values are ignored. (optional)
      * @param  string $triggered_by Filter events by what triggered the automation run. Unrecognized values are ignored. (optional)
@@ -276,7 +276,7 @@ class AutomationEventsApi
      * @param  string $account_id Account ID (required)
      * @param  string $x_phrase_app_otp Two-Factor-Authentication token (optional) (optional)
      * @param  int $page Page number (optional)
-     * @param  int $per_page Limit on the number of objects to be returned, between 1 and 100. 25 by default (optional)
+     * @param  int $per_page Limit on the number of objects to be returned, between 1 and 100. 10 by default (optional)
      * @param  string $automation_id Filter events to a single automation by its ID. (optional)
      * @param  string $state Filter events by outcome state. Unrecognized values are ignored. (optional)
      * @param  string $triggered_by Filter events by what triggered the automation run. Unrecognized values are ignored. (optional)
@@ -333,7 +333,7 @@ class AutomationEventsApi
      * @param  string $account_id Account ID (required)
      * @param  string $x_phrase_app_otp Two-Factor-Authentication token (optional) (optional)
      * @param  int $page Page number (optional)
-     * @param  int $per_page Limit on the number of objects to be returned, between 1 and 100. 25 by default (optional)
+     * @param  int $per_page Limit on the number of objects to be returned, between 1 and 100. 10 by default (optional)
      * @param  string $automation_id Filter events to a single automation by its ID. (optional)
      * @param  string $state Filter events by outcome state. Unrecognized values are ignored. (optional)
      * @param  string $triggered_by Filter events by what triggered the automation run. Unrecognized values are ignored. (optional)
@@ -557,7 +557,7 @@ class AutomationEventsApi
      * @param  string $id ID (required)
      * @param  string $x_phrase_app_otp Two-Factor-Authentication token (optional) (optional)
      * @param  int $page Page number (optional)
-     * @param  int $per_page Limit on the number of objects to be returned, between 1 and 100. 25 by default (optional)
+     * @param  int $per_page Limit on the number of objects to be returned, between 1 and 100. 10 by default (optional)
      * @param  string $state Filter events by outcome state. Unrecognized values are ignored. (optional)
      * @param  string $triggered_by Filter events by what triggered the automation run. Unrecognized values are ignored. (optional)
      * @param  string $project_id Filter events by project ID. Accepts a single ID or a comma-separated list of IDs. (optional)
@@ -584,7 +584,7 @@ class AutomationEventsApi
      * @param  string $id ID (required)
      * @param  string $x_phrase_app_otp Two-Factor-Authentication token (optional) (optional)
      * @param  int $page Page number (optional)
-     * @param  int $per_page Limit on the number of objects to be returned, between 1 and 100. 25 by default (optional)
+     * @param  int $per_page Limit on the number of objects to be returned, between 1 and 100. 10 by default (optional)
      * @param  string $state Filter events by outcome state. Unrecognized values are ignored. (optional)
      * @param  string $triggered_by Filter events by what triggered the automation run. Unrecognized values are ignored. (optional)
      * @param  string $project_id Filter events by project ID. Accepts a single ID or a comma-separated list of IDs. (optional)
@@ -682,7 +682,7 @@ class AutomationEventsApi
      * @param  string $id ID (required)
      * @param  string $x_phrase_app_otp Two-Factor-Authentication token (optional) (optional)
      * @param  int $page Page number (optional)
-     * @param  int $per_page Limit on the number of objects to be returned, between 1 and 100. 25 by default (optional)
+     * @param  int $per_page Limit on the number of objects to be returned, between 1 and 100. 10 by default (optional)
      * @param  string $state Filter events by outcome state. Unrecognized values are ignored. (optional)
      * @param  string $triggered_by Filter events by what triggered the automation run. Unrecognized values are ignored. (optional)
      * @param  string $project_id Filter events by project ID. Accepts a single ID or a comma-separated list of IDs. (optional)
@@ -712,7 +712,7 @@ class AutomationEventsApi
      * @param  string $id ID (required)
      * @param  string $x_phrase_app_otp Two-Factor-Authentication token (optional) (optional)
      * @param  int $page Page number (optional)
-     * @param  int $per_page Limit on the number of objects to be returned, between 1 and 100. 25 by default (optional)
+     * @param  int $per_page Limit on the number of objects to be returned, between 1 and 100. 10 by default (optional)
      * @param  string $state Filter events by outcome state. Unrecognized values are ignored. (optional)
      * @param  string $triggered_by Filter events by what triggered the automation run. Unrecognized values are ignored. (optional)
      * @param  string $project_id Filter events by project ID. Accepts a single ID or a comma-separated list of IDs. (optional)
@@ -769,7 +769,7 @@ class AutomationEventsApi
      * @param  string $id ID (required)
      * @param  string $x_phrase_app_otp Two-Factor-Authentication token (optional) (optional)
      * @param  int $page Page number (optional)
-     * @param  int $per_page Limit on the number of objects to be returned, between 1 and 100. 25 by default (optional)
+     * @param  int $per_page Limit on the number of objects to be returned, between 1 and 100. 10 by default (optional)
      * @param  string $state Filter events by outcome state. Unrecognized values are ignored. (optional)
      * @param  string $triggered_by Filter events by what triggered the automation run. Unrecognized values are ignored. (optional)
      * @param  string $project_id Filter events by project ID. Accepts a single ID or a comma-separated list of IDs. (optional)
@@ -795,7 +795,7 @@ class AutomationEventsApi
             );
         }
 
-        $resourcePath = '/accounts/{account_id}/automations/{automation_id}/events';
+        $resourcePath = '/accounts/{account_id}/automations/{id}/events';
         $formParams = [];
         $queryParams = [];
         $headerParams = [];

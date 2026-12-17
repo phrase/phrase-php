@@ -5,7 +5,7 @@ All URIs are relative to *https://api.phrase.com/v2*
 Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**accountAutomationEventsList**](AutomationEventsApi.md#accountAutomationEventsList) | **GET** /accounts/{account_id}/automation_events | List automation events for an account
-[**automationEventsList**](AutomationEventsApi.md#automationEventsList) | **GET** /accounts/{account_id}/automations/{automation_id}/events | List events for an automation
+[**automationEventsList**](AutomationEventsApi.md#automationEventsList) | **GET** /accounts/{account_id}/automations/{id}/events | List events for an automation
 
 
 
@@ -35,7 +35,7 @@ $apiInstance = new Phrase\Api\AutomationEventsApi(
 $account_id = 'account_id_example'; // string | Account ID
 $x_phrase_app_otp = 'x_phrase_app_otp_example'; // string | Two-Factor-Authentication token (optional)
 $page = 1; // int | Page number
-$per_page = 25; // int | Limit on the number of objects to be returned, between 1 and 100. 25 by default
+$per_page = 10; // int | Limit on the number of objects to be returned, between 1 and 100. 10 by default
 $automation_id = 'automation_id_example'; // string | Filter events to a single automation by its ID.
 $state = 'state_example'; // string | Filter events by outcome state. Unrecognized values are ignored.
 $triggered_by = 'triggered_by_example'; // string | Filter events by what triggered the automation run. Unrecognized values are ignored.
@@ -61,7 +61,7 @@ Name | Type | Description  | Notes
  **account_id** | **string**| Account ID |
  **x_phrase_app_otp** | **string**| Two-Factor-Authentication token (optional) | [optional]
  **page** | **int**| Page number | [optional]
- **per_page** | **int**| Limit on the number of objects to be returned, between 1 and 100. 25 by default | [optional]
+ **per_page** | **int**| Limit on the number of objects to be returned, between 1 and 100. 10 by default | [optional]
  **automation_id** | **string**| Filter events to a single automation by its ID. | [optional]
  **state** | **string**| Filter events by outcome state. Unrecognized values are ignored. | [optional]
  **triggered_by** | **string**| Filter events by what triggered the automation run. Unrecognized values are ignored. | [optional]
@@ -115,7 +115,7 @@ $account_id = 'account_id_example'; // string | Account ID
 $id = 'id_example'; // string | ID
 $x_phrase_app_otp = 'x_phrase_app_otp_example'; // string | Two-Factor-Authentication token (optional)
 $page = 1; // int | Page number
-$per_page = 25; // int | Limit on the number of objects to be returned, between 1 and 100. 25 by default
+$per_page = 10; // int | Limit on the number of objects to be returned, between 1 and 100. 10 by default
 $state = 'state_example'; // string | Filter events by outcome state. Unrecognized values are ignored.
 $triggered_by = 'triggered_by_example'; // string | Filter events by what triggered the automation run. Unrecognized values are ignored.
 $project_id = 'project_id_example'; // string | Filter events by project ID. Accepts a single ID or a comma-separated list of IDs.
@@ -141,7 +141,7 @@ Name | Type | Description  | Notes
  **id** | **string**| ID |
  **x_phrase_app_otp** | **string**| Two-Factor-Authentication token (optional) | [optional]
  **page** | **int**| Page number | [optional]
- **per_page** | **int**| Limit on the number of objects to be returned, between 1 and 100. 25 by default | [optional]
+ **per_page** | **int**| Limit on the number of objects to be returned, between 1 and 100. 10 by default | [optional]
  **state** | **string**| Filter events by outcome state. Unrecognized values are ignored. | [optional]
  **triggered_by** | **string**| Filter events by what triggered the automation run. Unrecognized values are ignored. | [optional]
  **project_id** | **string**| Filter events by project ID. Accepts a single ID or a comma-separated list of IDs. | [optional]

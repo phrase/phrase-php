@@ -155,14 +155,14 @@ Class | Method | HTTP request | Description
 *AuthorizationsApi* | [**authorizationUpdate**](docs/Api/AuthorizationsApi.md#authorizationupdate) | **PATCH** /authorizations/{id} | Update an authorization
 *AuthorizationsApi* | [**authorizationsList**](docs/Api/AuthorizationsApi.md#authorizationslist) | **GET** /authorizations | List authorizations
 *AutomationEventsApi* | [**accountAutomationEventsList**](docs/Api/AutomationEventsApi.md#accountautomationeventslist) | **GET** /accounts/{account_id}/automation_events | List automation events for an account
-*AutomationEventsApi* | [**automationEventsList**](docs/Api/AutomationEventsApi.md#automationeventslist) | **GET** /accounts/{account_id}/automations/{automation_id}/events | List events for an automation
-*AutomationsApi* | [**automationActivate**](docs/Api/AutomationsApi.md#automationactivate) | **POST** /accounts/{account_id}/automations/{automation_id}/activate | Activate an automation
+*AutomationEventsApi* | [**automationEventsList**](docs/Api/AutomationEventsApi.md#automationeventslist) | **GET** /accounts/{account_id}/automations/{id}/events | List events for an automation
+*AutomationsApi* | [**automationActivate**](docs/Api/AutomationsApi.md#automationactivate) | **POST** /accounts/{account_id}/automations/{id}/activate | Activate an automation
 *AutomationsApi* | [**automationCreate**](docs/Api/AutomationsApi.md#automationcreate) | **POST** /accounts/{account_id}/automations | Create an automation
-*AutomationsApi* | [**automationDeactivate**](docs/Api/AutomationsApi.md#automationdeactivate) | **POST** /accounts/{account_id}/automations/{automation_id}/deactivate | Deactivate an automation
-*AutomationsApi* | [**automationDelete**](docs/Api/AutomationsApi.md#automationdelete) | **DELETE** /accounts/{account_id}/automations/{automation_id} | Destroy automation
-*AutomationsApi* | [**automationShow**](docs/Api/AutomationsApi.md#automationshow) | **GET** /accounts/{account_id}/automations/{automation_id} | Get a single automation
-*AutomationsApi* | [**automationTrigger**](docs/Api/AutomationsApi.md#automationtrigger) | **POST** /accounts/{account_id}/automations/{automation_id}/trigger | Trigger an automation
-*AutomationsApi* | [**automationUpdate**](docs/Api/AutomationsApi.md#automationupdate) | **PATCH** /accounts/{account_id}/automations/{automation_id} | Update an automation
+*AutomationsApi* | [**automationDeactivate**](docs/Api/AutomationsApi.md#automationdeactivate) | **POST** /accounts/{account_id}/automations/{id}/deactivate | Deactivate an automation
+*AutomationsApi* | [**automationDelete**](docs/Api/AutomationsApi.md#automationdelete) | **DELETE** /accounts/{account_id}/automations/{id} | Destroy automation
+*AutomationsApi* | [**automationShow**](docs/Api/AutomationsApi.md#automationshow) | **GET** /accounts/{account_id}/automations/{id} | Get a single automation
+*AutomationsApi* | [**automationTrigger**](docs/Api/AutomationsApi.md#automationtrigger) | **POST** /accounts/{account_id}/automations/{id}/trigger | Trigger an automation
+*AutomationsApi* | [**automationUpdate**](docs/Api/AutomationsApi.md#automationupdate) | **PATCH** /accounts/{account_id}/automations/{id} | Update an automation
 *AutomationsApi* | [**automationsList**](docs/Api/AutomationsApi.md#automationslist) | **GET** /accounts/{account_id}/automations | List automations
 *BlacklistedKeysApi* | [**blacklistedKeyCreate**](docs/Api/BlacklistedKeysApi.md#blacklistedkeycreate) | **POST** /projects/{project_id}/blacklisted_keys | Create a blocked key
 *BlacklistedKeysApi* | [**blacklistedKeyDelete**](docs/Api/BlacklistedKeysApi.md#blacklistedkeydelete) | **DELETE** /projects/{project_id}/blacklisted_keys/{id} | Delete a blocked key

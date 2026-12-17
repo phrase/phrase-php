@@ -175,9 +175,9 @@ class AutomationTest extends TestCase
     }
 
     /**
-     * Test attribute "account"
+     * Test attribute "minimum_key_count"
      */
-    public function testPropertyAccount()
+    public function testPropertyMinimumKeyCount()
     {
     }
 

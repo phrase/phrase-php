@@ -13,6 +13,7 @@ Name | Type | Description | Notes
 **job_ids** | **string[]** | Identifiers of the jobs created during this automation run. | [optional] 
 **project** | [**\Phrase\Model\AutomationEventProject**](AutomationEventProject.md) |  | [optional] 
 **details** | **string** | Error message describing the failure when state is &#x60;failure&#x60;; null otherwise. | [optional] 
+**skip_reason** | **string** | Why a successful run created no job on purpose; null otherwise. | [optional] 
 
 [[Back to Model list]](../../README.md#documentation-for-models) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to README]](../../README.md)
 
