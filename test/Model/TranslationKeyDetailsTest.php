@@ -119,6 +119,13 @@ class TranslationKeyDetailsTest extends TestCase
     }
 
     /**
+     * Test attribute "max_characters_allowed"
+     */
+    public function testPropertyMaxCharactersAllowed()
+    {
+    }
+
+    /**
      * Test attribute "tags"
      */
     public function testPropertyTags()
@@ -164,13 +171,6 @@ class TranslationKeyDetailsTest extends TestCase
      * Test attribute "comments_count"
      */
     public function testPropertyCommentsCount()
-    {
-    }
-
-    /**
-     * Test attribute "max_characters_allowed"
-     */
-    public function testPropertyMaxCharactersAllowed()
     {
     }
 

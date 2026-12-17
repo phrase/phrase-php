@@ -5,9 +5,9 @@ All URIs are relative to *https://api.phrase.com/v2*
 Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**screenshotMarkerCreate**](ScreenshotMarkersApi.md#screenshotMarkerCreate) | **POST** /projects/{project_id}/screenshots/{screenshot_id}/markers | Create a screenshot marker
-[**screenshotMarkerDelete**](ScreenshotMarkersApi.md#screenshotMarkerDelete) | **DELETE** /projects/{project_id}/screenshots/{screenshot_id}/markers | Delete a screenshot marker
+[**screenshotMarkerDelete**](ScreenshotMarkersApi.md#screenshotMarkerDelete) | **DELETE** /projects/{project_id}/screenshots/{screenshot_id}/markers/{id} | Delete a screenshot marker
 [**screenshotMarkerShow**](ScreenshotMarkersApi.md#screenshotMarkerShow) | **GET** /projects/{project_id}/screenshots/{screenshot_id}/markers/{id} | Get a single screenshot marker
-[**screenshotMarkerUpdate**](ScreenshotMarkersApi.md#screenshotMarkerUpdate) | **PATCH** /projects/{project_id}/screenshots/{screenshot_id}/markers | Update a screenshot marker
+[**screenshotMarkerUpdate**](ScreenshotMarkersApi.md#screenshotMarkerUpdate) | **PATCH** /projects/{project_id}/screenshots/{screenshot_id}/markers/{id} | Update a screenshot marker
 [**screenshotMarkersList**](ScreenshotMarkersApi.md#screenshotMarkersList) | **GET** /projects/{project_id}/screenshots/{id}/markers | List screenshot markers
 
 
@@ -79,7 +79,7 @@ Name | Type | Description  | Notes
 
 ## screenshotMarkerDelete
 
-> screenshotMarkerDelete($project_id, $screenshot_id, $x_phrase_app_otp, $branch)
+> screenshotMarkerDelete($project_id, $screenshot_id, $id, $x_phrase_app_otp, $branch)
 
 Delete a screenshot marker
 
@@ -102,11 +102,12 @@ $apiInstance = new Phrase\Api\ScreenshotMarkersApi(
 );
 $project_id = 'project_id_example'; // string | Project ID
 $screenshot_id = 'screenshot_id_example'; // string | Screenshot ID
+$id = 'id_example'; // string | ID
 $x_phrase_app_otp = 'x_phrase_app_otp_example'; // string | Two-Factor-Authentication token (optional)
 $branch = my-feature-branch; // string | specify the branch to use
 
 try {
-    $apiInstance->screenshotMarkerDelete($project_id, $screenshot_id, $x_phrase_app_otp, $branch);
+    $apiInstance->screenshotMarkerDelete($project_id, $screenshot_id, $id, $x_phrase_app_otp, $branch);
 } catch (Exception $e) {
     echo 'Exception when calling ScreenshotMarkersApi->screenshotMarkerDelete: ', $e->getMessage(), PHP_EOL;
 }
@@ -120,6 +121,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **project_id** | **string**| Project ID |
  **screenshot_id** | **string**| Screenshot ID |
+ **id** | **string**| ID |
  **x_phrase_app_otp** | **string**| Two-Factor-Authentication token (optional) | [optional]
  **branch** | **string**| specify the branch to use | [optional]
 
@@ -210,7 +212,7 @@ Name | Type | Description  | Notes
 
 ## screenshotMarkerUpdate
 
-> \Phrase\Model\ScreenshotMarker screenshotMarkerUpdate($project_id, $screenshot_id, $screenshot_marker_update_parameters, $x_phrase_app_otp)
+> \Phrase\Model\ScreenshotMarker screenshotMarkerUpdate($project_id, $screenshot_id, $id, $screenshot_marker_update_parameters, $x_phrase_app_otp)
 
 Update a screenshot marker
 
@@ -233,11 +235,12 @@ $apiInstance = new Phrase\Api\ScreenshotMarkersApi(
 );
 $project_id = 'project_id_example'; // string | Project ID
 $screenshot_id = 'screenshot_id_example'; // string | Screenshot ID
+$id = 'id_example'; // string | ID
 $screenshot_marker_update_parameters = new \Phrase\Model\ScreenshotMarkerUpdateParameters(); // \Phrase\Model\ScreenshotMarkerUpdateParameters | 
 $x_phrase_app_otp = 'x_phrase_app_otp_example'; // string | Two-Factor-Authentication token (optional)
 
 try {
-    $result = $apiInstance->screenshotMarkerUpdate($project_id, $screenshot_id, $screenshot_marker_update_parameters, $x_phrase_app_otp);
+    $result = $apiInstance->screenshotMarkerUpdate($project_id, $screenshot_id, $id, $screenshot_marker_update_parameters, $x_phrase_app_otp);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling ScreenshotMarkersApi->screenshotMarkerUpdate: ', $e->getMessage(), PHP_EOL;
@@ -252,6 +255,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **project_id** | **string**| Project ID |
  **screenshot_id** | **string**| Screenshot ID |
+ **id** | **string**| ID |
  **screenshot_marker_update_parameters** | [**\Phrase\Model\ScreenshotMarkerUpdateParameters**](../Model/ScreenshotMarkerUpdateParameters.md)|  |
  **x_phrase_app_otp** | **string**| Two-Factor-Authentication token (optional) | [optional]
 

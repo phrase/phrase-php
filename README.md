@@ -373,9 +373,9 @@ Class | Method | HTTP request | Description
 *ReportsApi* | [**reportLocalesList**](docs/Api/ReportsApi.md#reportlocaleslist) | **GET** /projects/{project_id}/report/locales | List Locale Reports (word count, character count, translation statistics)
 *ReportsApi* | [**reportShow**](docs/Api/ReportsApi.md#reportshow) | **GET** /projects/{project_id}/report | Get Project Report
 *ScreenshotMarkersApi* | [**screenshotMarkerCreate**](docs/Api/ScreenshotMarkersApi.md#screenshotmarkercreate) | **POST** /projects/{project_id}/screenshots/{screenshot_id}/markers | Create a screenshot marker
-*ScreenshotMarkersApi* | [**screenshotMarkerDelete**](docs/Api/ScreenshotMarkersApi.md#screenshotmarkerdelete) | **DELETE** /projects/{project_id}/screenshots/{screenshot_id}/markers | Delete a screenshot marker
+*ScreenshotMarkersApi* | [**screenshotMarkerDelete**](docs/Api/ScreenshotMarkersApi.md#screenshotmarkerdelete) | **DELETE** /projects/{project_id}/screenshots/{screenshot_id}/markers/{id} | Delete a screenshot marker
 *ScreenshotMarkersApi* | [**screenshotMarkerShow**](docs/Api/ScreenshotMarkersApi.md#screenshotmarkershow) | **GET** /projects/{project_id}/screenshots/{screenshot_id}/markers/{id} | Get a single screenshot marker
-*ScreenshotMarkersApi* | [**screenshotMarkerUpdate**](docs/Api/ScreenshotMarkersApi.md#screenshotmarkerupdate) | **PATCH** /projects/{project_id}/screenshots/{screenshot_id}/markers | Update a screenshot marker
+*ScreenshotMarkersApi* | [**screenshotMarkerUpdate**](docs/Api/ScreenshotMarkersApi.md#screenshotmarkerupdate) | **PATCH** /projects/{project_id}/screenshots/{screenshot_id}/markers/{id} | Update a screenshot marker
 *ScreenshotMarkersApi* | [**screenshotMarkersList**](docs/Api/ScreenshotMarkersApi.md#screenshotmarkerslist) | **GET** /projects/{project_id}/screenshots/{id}/markers | List screenshot markers
 *ScreenshotsApi* | [**screenshotCreate**](docs/Api/ScreenshotsApi.md#screenshotcreate) | **POST** /projects/{project_id}/screenshots | Create a screenshot
 *ScreenshotsApi* | [**screenshotDelete**](docs/Api/ScreenshotsApi.md#screenshotdelete) | **DELETE** /projects/{project_id}/screenshots/{id} | Delete a screenshot

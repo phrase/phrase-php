@@ -464,6 +464,7 @@ class ScreenshotMarkersApi
      *
      * @param  string $project_id Project ID (required)
      * @param  string $screenshot_id Screenshot ID (required)
+     * @param  string $id ID (required)
      * @param  string $x_phrase_app_otp Two-Factor-Authentication token (optional) (optional)
      * @param  string $branch specify the branch to use (optional)
      *
@@ -471,9 +472,9 @@ class ScreenshotMarkersApi
      * @throws \InvalidArgumentException
      * @return void
      */
-    public function screenshotMarkerDelete($project_id, $screenshot_id, $x_phrase_app_otp = null, $branch = null)
+    public function screenshotMarkerDelete($project_id, $screenshot_id, $id, $x_phrase_app_otp = null, $branch = null)
     {
-        $this->screenshotMarkerDeleteWithHttpInfo($project_id, $screenshot_id, $x_phrase_app_otp, $branch);
+        $this->screenshotMarkerDeleteWithHttpInfo($project_id, $screenshot_id, $id, $x_phrase_app_otp, $branch);
     }
 
     /**
@@ -483,6 +484,7 @@ class ScreenshotMarkersApi
      *
      * @param  string $project_id Project ID (required)
      * @param  string $screenshot_id Screenshot ID (required)
+     * @param  string $id ID (required)
      * @param  string $x_phrase_app_otp Two-Factor-Authentication token (optional) (optional)
      * @param  string $branch specify the branch to use (optional)
      *
@@ -490,9 +492,9 @@ class ScreenshotMarkersApi
      * @throws \InvalidArgumentException
      * @return array of null, HTTP status code, HTTP response headers (array of strings)
      */
-    public function screenshotMarkerDeleteWithHttpInfo($project_id, $screenshot_id, $x_phrase_app_otp = null, $branch = null)
+    public function screenshotMarkerDeleteWithHttpInfo($project_id, $screenshot_id, $id, $x_phrase_app_otp = null, $branch = null)
     {
-        $request = $this->screenshotMarkerDeleteRequest($project_id, $screenshot_id, $x_phrase_app_otp, $branch);
+        $request = $this->screenshotMarkerDeleteRequest($project_id, $screenshot_id, $id, $x_phrase_app_otp, $branch);
 
         try {
             $options = $this->createHttpClientOption();
@@ -546,15 +548,16 @@ class ScreenshotMarkersApi
      *
      * @param  string $project_id Project ID (required)
      * @param  string $screenshot_id Screenshot ID (required)
+     * @param  string $id ID (required)
      * @param  string $x_phrase_app_otp Two-Factor-Authentication token (optional) (optional)
      * @param  string $branch specify the branch to use (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function screenshotMarkerDeleteAsync($project_id, $screenshot_id, $x_phrase_app_otp = null, $branch = null)
+    public function screenshotMarkerDeleteAsync($project_id, $screenshot_id, $id, $x_phrase_app_otp = null, $branch = null)
     {
-        return $this->screenshotMarkerDeleteAsyncWithHttpInfo($project_id, $screenshot_id, $x_phrase_app_otp, $branch)
+        return $this->screenshotMarkerDeleteAsyncWithHttpInfo($project_id, $screenshot_id, $id, $x_phrase_app_otp, $branch)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -569,16 +572,17 @@ class ScreenshotMarkersApi
      *
      * @param  string $project_id Project ID (required)
      * @param  string $screenshot_id Screenshot ID (required)
+     * @param  string $id ID (required)
      * @param  string $x_phrase_app_otp Two-Factor-Authentication token (optional) (optional)
      * @param  string $branch specify the branch to use (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function screenshotMarkerDeleteAsyncWithHttpInfo($project_id, $screenshot_id, $x_phrase_app_otp = null, $branch = null)
+    public function screenshotMarkerDeleteAsyncWithHttpInfo($project_id, $screenshot_id, $id, $x_phrase_app_otp = null, $branch = null)
     {
         $returnType = '';
-        $request = $this->screenshotMarkerDeleteRequest($project_id, $screenshot_id, $x_phrase_app_otp, $branch);
+        $request = $this->screenshotMarkerDeleteRequest($project_id, $screenshot_id, $id, $x_phrase_app_otp, $branch);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -608,13 +612,14 @@ class ScreenshotMarkersApi
      *
      * @param  string $project_id Project ID (required)
      * @param  string $screenshot_id Screenshot ID (required)
+     * @param  string $id ID (required)
      * @param  string $x_phrase_app_otp Two-Factor-Authentication token (optional) (optional)
      * @param  string $branch specify the branch to use (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    protected function screenshotMarkerDeleteRequest($project_id, $screenshot_id, $x_phrase_app_otp = null, $branch = null)
+    protected function screenshotMarkerDeleteRequest($project_id, $screenshot_id, $id, $x_phrase_app_otp = null, $branch = null)
     {
         // verify the required parameter 'project_id' is set
         if ($project_id === null || (is_array($project_id) && count($project_id) === 0)) {
@@ -628,8 +633,14 @@ class ScreenshotMarkersApi
                 'Missing the required parameter $screenshot_id when calling screenshotMarkerDelete'
             );
         }
+        // verify the required parameter 'id' is set
+        if ($id === null || (is_array($id) && count($id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $id when calling screenshotMarkerDelete'
+            );
+        }
 
-        $resourcePath = '/projects/{project_id}/screenshots/{screenshot_id}/markers';
+        $resourcePath = '/projects/{project_id}/screenshots/{screenshot_id}/markers/{id}';
         $formParams = [];
         $queryParams = [];
         $headerParams = [];
@@ -666,6 +677,14 @@ class ScreenshotMarkersApi
             $resourcePath = str_replace(
                 '{' . 'screenshot_id' . '}',
                 ObjectSerializer::toPathValue($screenshot_id),
+                $resourcePath
+            );
+        }
+        // path params
+        if ($id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'id' . '}',
+                ObjectSerializer::toPathValue($id),
                 $resourcePath
             );
         }
@@ -1095,6 +1114,7 @@ class ScreenshotMarkersApi
      *
      * @param  string $project_id Project ID (required)
      * @param  string $screenshot_id Screenshot ID (required)
+     * @param  string $id ID (required)
      * @param  \Phrase\Model\ScreenshotMarkerUpdateParameters $screenshot_marker_update_parameters screenshot_marker_update_parameters (required)
      * @param  string $x_phrase_app_otp Two-Factor-Authentication token (optional) (optional)
      *
@@ -1102,9 +1122,9 @@ class ScreenshotMarkersApi
      * @throws \InvalidArgumentException
      * @return \Phrase\Model\ScreenshotMarker|\Phrase\Model\DocumentDelete422Response
      */
-    public function screenshotMarkerUpdate($project_id, $screenshot_id, $screenshot_marker_update_parameters, $x_phrase_app_otp = null)
+    public function screenshotMarkerUpdate($project_id, $screenshot_id, $id, $screenshot_marker_update_parameters, $x_phrase_app_otp = null)
     {
-        list($response) = $this->screenshotMarkerUpdateWithHttpInfo($project_id, $screenshot_id, $screenshot_marker_update_parameters, $x_phrase_app_otp);
+        list($response) = $this->screenshotMarkerUpdateWithHttpInfo($project_id, $screenshot_id, $id, $screenshot_marker_update_parameters, $x_phrase_app_otp);
         return $response;
     }
 
@@ -1115,6 +1135,7 @@ class ScreenshotMarkersApi
      *
      * @param  string $project_id Project ID (required)
      * @param  string $screenshot_id Screenshot ID (required)
+     * @param  string $id ID (required)
      * @param  \Phrase\Model\ScreenshotMarkerUpdateParameters $screenshot_marker_update_parameters (required)
      * @param  string $x_phrase_app_otp Two-Factor-Authentication token (optional) (optional)
      *
@@ -1122,9 +1143,9 @@ class ScreenshotMarkersApi
      * @throws \InvalidArgumentException
      * @return array of \Phrase\Model\ScreenshotMarker|\Phrase\Model\DocumentDelete422Response, HTTP status code, HTTP response headers (array of strings)
      */
-    public function screenshotMarkerUpdateWithHttpInfo($project_id, $screenshot_id, $screenshot_marker_update_parameters, $x_phrase_app_otp = null)
+    public function screenshotMarkerUpdateWithHttpInfo($project_id, $screenshot_id, $id, $screenshot_marker_update_parameters, $x_phrase_app_otp = null)
     {
-        $request = $this->screenshotMarkerUpdateRequest($project_id, $screenshot_id, $screenshot_marker_update_parameters, $x_phrase_app_otp);
+        $request = $this->screenshotMarkerUpdateRequest($project_id, $screenshot_id, $id, $screenshot_marker_update_parameters, $x_phrase_app_otp);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1226,15 +1247,16 @@ class ScreenshotMarkersApi
      *
      * @param  string $project_id Project ID (required)
      * @param  string $screenshot_id Screenshot ID (required)
+     * @param  string $id ID (required)
      * @param  \Phrase\Model\ScreenshotMarkerUpdateParameters $screenshot_marker_update_parameters (required)
      * @param  string $x_phrase_app_otp Two-Factor-Authentication token (optional) (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function screenshotMarkerUpdateAsync($project_id, $screenshot_id, $screenshot_marker_update_parameters, $x_phrase_app_otp = null)
+    public function screenshotMarkerUpdateAsync($project_id, $screenshot_id, $id, $screenshot_marker_update_parameters, $x_phrase_app_otp = null)
     {
-        return $this->screenshotMarkerUpdateAsyncWithHttpInfo($project_id, $screenshot_id, $screenshot_marker_update_parameters, $x_phrase_app_otp)
+        return $this->screenshotMarkerUpdateAsyncWithHttpInfo($project_id, $screenshot_id, $id, $screenshot_marker_update_parameters, $x_phrase_app_otp)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1249,16 +1271,17 @@ class ScreenshotMarkersApi
      *
      * @param  string $project_id Project ID (required)
      * @param  string $screenshot_id Screenshot ID (required)
+     * @param  string $id ID (required)
      * @param  \Phrase\Model\ScreenshotMarkerUpdateParameters $screenshot_marker_update_parameters (required)
      * @param  string $x_phrase_app_otp Two-Factor-Authentication token (optional) (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function screenshotMarkerUpdateAsyncWithHttpInfo($project_id, $screenshot_id, $screenshot_marker_update_parameters, $x_phrase_app_otp = null)
+    public function screenshotMarkerUpdateAsyncWithHttpInfo($project_id, $screenshot_id, $id, $screenshot_marker_update_parameters, $x_phrase_app_otp = null)
     {
         $returnType = '\Phrase\Model\ScreenshotMarker';
-        $request = $this->screenshotMarkerUpdateRequest($project_id, $screenshot_id, $screenshot_marker_update_parameters, $x_phrase_app_otp);
+        $request = $this->screenshotMarkerUpdateRequest($project_id, $screenshot_id, $id, $screenshot_marker_update_parameters, $x_phrase_app_otp);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1299,13 +1322,14 @@ class ScreenshotMarkersApi
      *
      * @param  string $project_id Project ID (required)
      * @param  string $screenshot_id Screenshot ID (required)
+     * @param  string $id ID (required)
      * @param  \Phrase\Model\ScreenshotMarkerUpdateParameters $screenshot_marker_update_parameters (required)
      * @param  string $x_phrase_app_otp Two-Factor-Authentication token (optional) (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    protected function screenshotMarkerUpdateRequest($project_id, $screenshot_id, $screenshot_marker_update_parameters, $x_phrase_app_otp = null)
+    protected function screenshotMarkerUpdateRequest($project_id, $screenshot_id, $id, $screenshot_marker_update_parameters, $x_phrase_app_otp = null)
     {
         // verify the required parameter 'project_id' is set
         if ($project_id === null || (is_array($project_id) && count($project_id) === 0)) {
@@ -1319,6 +1343,12 @@ class ScreenshotMarkersApi
                 'Missing the required parameter $screenshot_id when calling screenshotMarkerUpdate'
             );
         }
+        // verify the required parameter 'id' is set
+        if ($id === null || (is_array($id) && count($id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $id when calling screenshotMarkerUpdate'
+            );
+        }
         // verify the required parameter 'screenshot_marker_update_parameters' is set
         if ($screenshot_marker_update_parameters === null || (is_array($screenshot_marker_update_parameters) && count($screenshot_marker_update_parameters) === 0)) {
             throw new \InvalidArgumentException(
@@ -1326,7 +1356,7 @@ class ScreenshotMarkersApi
             );
         }
 
-        $resourcePath = '/projects/{project_id}/screenshots/{screenshot_id}/markers';
+        $resourcePath = '/projects/{project_id}/screenshots/{screenshot_id}/markers/{id}';
         $formParams = [];
         $queryParams = [];
         $headerParams = [];
@@ -1352,6 +1382,14 @@ class ScreenshotMarkersApi
             $resourcePath = str_replace(
                 '{' . 'screenshot_id' . '}',
                 ObjectSerializer::toPathValue($screenshot_id),
+                $resourcePath
+            );
+        }
+        // path params
+        if ($id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'id' . '}',
+                ObjectSerializer::toPathValue($id),
                 $resourcePath
             );
         }

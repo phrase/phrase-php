@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **name_hash** | **string** |  | [optional] 
 **plural** | **bool** |  | [optional] 
 **use_ordinal_rules** | **bool** |  | [optional] 
+**max_characters_allowed** | **int** | Max. number of characters translations for this key can have. | [optional] 
 **tags** | **string[]** |  | [optional] 
 **data_type** | **string** |  | [optional] 
 **created_at** | **\DateTime** |  | [optional] 

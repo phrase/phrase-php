@@ -119,6 +119,13 @@ class TranslationKeyTest extends TestCase
     }
 
     /**
+     * Test attribute "max_characters_allowed"
+     */
+    public function testPropertyMaxCharactersAllowed()
+    {
+    }
+
+    /**
      * Test attribute "tags"
      */
     public function testPropertyTags()

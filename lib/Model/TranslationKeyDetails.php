@@ -61,6 +61,7 @@ class TranslationKeyDetails implements ModelInterface, ArrayAccess
         'name_hash' => 'string',
         'plural' => 'bool',
         'use_ordinal_rules' => 'bool',
+        'max_characters_allowed' => 'int',
         'tags' => 'string[]',
         'data_type' => 'string',
         'created_at' => '\DateTime',
@@ -68,7 +69,6 @@ class TranslationKeyDetails implements ModelInterface, ArrayAccess
         'linked_key' => '\Phrase\Model\TranslationKeyLinkedKey',
         'name_plural' => 'string',
         'comments_count' => 'int',
-        'max_characters_allowed' => 'int',
         'screenshot_url' => 'string',
         'unformatted' => 'bool',
         'xml_space_preserve' => 'bool',
@@ -90,6 +90,7 @@ class TranslationKeyDetails implements ModelInterface, ArrayAccess
         'name_hash' => null,
         'plural' => null,
         'use_ordinal_rules' => null,
+        'max_characters_allowed' => null,
         'tags' => null,
         'data_type' => null,
         'created_at' => 'date-time',
@@ -97,7 +98,6 @@ class TranslationKeyDetails implements ModelInterface, ArrayAccess
         'linked_key' => null,
         'name_plural' => null,
         'comments_count' => null,
-        'max_characters_allowed' => null,
         'screenshot_url' => null,
         'unformatted' => null,
         'xml_space_preserve' => null,
@@ -140,6 +140,7 @@ class TranslationKeyDetails implements ModelInterface, ArrayAccess
         'name_hash' => 'name_hash',
         'plural' => 'plural',
         'use_ordinal_rules' => 'use_ordinal_rules',
+        'max_characters_allowed' => 'max_characters_allowed',
         'tags' => 'tags',
         'data_type' => 'data_type',
         'created_at' => 'created_at',
@@ -147,7 +148,6 @@ class TranslationKeyDetails implements ModelInterface, ArrayAccess
         'linked_key' => 'linked_key',
         'name_plural' => 'name_plural',
         'comments_count' => 'comments_count',
-        'max_characters_allowed' => 'max_characters_allowed',
         'screenshot_url' => 'screenshot_url',
         'unformatted' => 'unformatted',
         'xml_space_preserve' => 'xml_space_preserve',
@@ -169,6 +169,7 @@ class TranslationKeyDetails implements ModelInterface, ArrayAccess
         'name_hash' => 'setNameHash',
         'plural' => 'setPlural',
         'use_ordinal_rules' => 'setUseOrdinalRules',
+        'max_characters_allowed' => 'setMaxCharactersAllowed',
         'tags' => 'setTags',
         'data_type' => 'setDataType',
         'created_at' => 'setCreatedAt',
@@ -176,7 +177,6 @@ class TranslationKeyDetails implements ModelInterface, ArrayAccess
         'linked_key' => 'setLinkedKey',
         'name_plural' => 'setNamePlural',
         'comments_count' => 'setCommentsCount',
-        'max_characters_allowed' => 'setMaxCharactersAllowed',
         'screenshot_url' => 'setScreenshotUrl',
         'unformatted' => 'setUnformatted',
         'xml_space_preserve' => 'setXmlSpacePreserve',
@@ -198,6 +198,7 @@ class TranslationKeyDetails implements ModelInterface, ArrayAccess
         'name_hash' => 'getNameHash',
         'plural' => 'getPlural',
         'use_ordinal_rules' => 'getUseOrdinalRules',
+        'max_characters_allowed' => 'getMaxCharactersAllowed',
         'tags' => 'getTags',
         'data_type' => 'getDataType',
         'created_at' => 'getCreatedAt',
@@ -205,7 +206,6 @@ class TranslationKeyDetails implements ModelInterface, ArrayAccess
         'linked_key' => 'getLinkedKey',
         'name_plural' => 'getNamePlural',
         'comments_count' => 'getCommentsCount',
-        'max_characters_allowed' => 'getMaxCharactersAllowed',
         'screenshot_url' => 'getScreenshotUrl',
         'unformatted' => 'getUnformatted',
         'xml_space_preserve' => 'getXmlSpacePreserve',
@@ -281,6 +281,7 @@ class TranslationKeyDetails implements ModelInterface, ArrayAccess
         $this->container['name_hash'] = isset($data['name_hash']) ? $data['name_hash'] : null;
         $this->container['plural'] = isset($data['plural']) ? $data['plural'] : null;
         $this->container['use_ordinal_rules'] = isset($data['use_ordinal_rules']) ? $data['use_ordinal_rules'] : null;
+        $this->container['max_characters_allowed'] = isset($data['max_characters_allowed']) ? $data['max_characters_allowed'] : null;
         $this->container['tags'] = isset($data['tags']) ? $data['tags'] : null;
         $this->container['data_type'] = isset($data['data_type']) ? $data['data_type'] : null;
         $this->container['created_at'] = isset($data['created_at']) ? $data['created_at'] : null;
@@ -288,7 +289,6 @@ class TranslationKeyDetails implements ModelInterface, ArrayAccess
         $this->container['linked_key'] = isset($data['linked_key']) ? $data['linked_key'] : null;
         $this->container['name_plural'] = isset($data['name_plural']) ? $data['name_plural'] : null;
         $this->container['comments_count'] = isset($data['comments_count']) ? $data['comments_count'] : null;
-        $this->container['max_characters_allowed'] = isset($data['max_characters_allowed']) ? $data['max_characters_allowed'] : null;
         $this->container['screenshot_url'] = isset($data['screenshot_url']) ? $data['screenshot_url'] : null;
         $this->container['unformatted'] = isset($data['unformatted']) ? $data['unformatted'] : null;
         $this->container['xml_space_preserve'] = isset($data['xml_space_preserve']) ? $data['xml_space_preserve'] : null;
@@ -467,6 +467,30 @@ class TranslationKeyDetails implements ModelInterface, ArrayAccess
     }
 
     /**
+     * Gets max_characters_allowed
+     *
+     * @return int|null
+     */
+    public function getMaxCharactersAllowed()
+    {
+        return $this->container['max_characters_allowed'];
+    }
+
+    /**
+     * Sets max_characters_allowed
+     *
+     * @param int|null $max_characters_allowed Max. number of characters translations for this key can have.
+     *
+     * @return $this
+     */
+    public function setMaxCharactersAllowed($max_characters_allowed)
+    {
+        $this->container['max_characters_allowed'] = $max_characters_allowed;
+
+        return $this;
+    }
+
+    /**
      * Gets tags
      *
      * @return string[]|null
@@ -630,30 +654,6 @@ class TranslationKeyDetails implements ModelInterface, ArrayAccess
     public function setCommentsCount($comments_count)
     {
         $this->container['comments_count'] = $comments_count;
-
-        return $this;
-    }
-
-    /**
-     * Gets max_characters_allowed
-     *
-     * @return int|null
-     */
-    public function getMaxCharactersAllowed()
-    {
-        return $this->container['max_characters_allowed'];
-    }
-
-    /**
-     * Sets max_characters_allowed
-     *
-     * @param int|null $max_characters_allowed max_characters_allowed
-     *
-     * @return $this
-     */
-    public function setMaxCharactersAllowed($max_characters_allowed)
-    {
-        $this->container['max_characters_allowed'] = $max_characters_allowed;
 
         return $this;
     }
