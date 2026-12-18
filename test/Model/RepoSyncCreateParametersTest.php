@@ -140,6 +140,13 @@ class RepoSyncCreateParametersTest extends TestCase
     }
 
     /**
+     * Test attribute "git_access_token"
+     */
+    public function testPropertyGitAccessToken()
+    {
+    }
+
+    /**
      * Test attribute "custom_api_endpoint"
      */
     public function testPropertyCustomApiEndpoint()

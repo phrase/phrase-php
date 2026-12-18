@@ -98,6 +98,13 @@ class RepoSyncUpdateParametersTest extends TestCase
     }
 
     /**
+     * Test attribute "git_access_token"
+     */
+    public function testPropertyGitAccessToken()
+    {
+    }
+
+    /**
      * Test attribute "export_triggers"
      */
     public function testPropertyExportTriggers()

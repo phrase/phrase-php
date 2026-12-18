@@ -58,6 +58,7 @@ class RepoSyncUpdateParameters implements ModelInterface, ArrayAccess
         'name' => 'string',
         'owner_id' => 'string',
         'access_token' => 'string',
+        'git_access_token' => 'string',
         'export_triggers' => 'string[]',
         'export_schedule' => '\Phrase\Model\RepoSyncUpdateParametersExportSchedule'
     ];
@@ -71,6 +72,7 @@ class RepoSyncUpdateParameters implements ModelInterface, ArrayAccess
         'name' => null,
         'owner_id' => null,
         'access_token' => null,
+        'git_access_token' => null,
         'export_triggers' => null,
         'export_schedule' => null
     ];
@@ -105,6 +107,7 @@ class RepoSyncUpdateParameters implements ModelInterface, ArrayAccess
         'name' => 'name',
         'owner_id' => 'owner_id',
         'access_token' => 'access_token',
+        'git_access_token' => 'git_access_token',
         'export_triggers' => 'export_triggers',
         'export_schedule' => 'export_schedule'
     ];
@@ -118,6 +121,7 @@ class RepoSyncUpdateParameters implements ModelInterface, ArrayAccess
         'name' => 'setName',
         'owner_id' => 'setOwnerId',
         'access_token' => 'setAccessToken',
+        'git_access_token' => 'setGitAccessToken',
         'export_triggers' => 'setExportTriggers',
         'export_schedule' => 'setExportSchedule'
     ];
@@ -131,6 +135,7 @@ class RepoSyncUpdateParameters implements ModelInterface, ArrayAccess
         'name' => 'getName',
         'owner_id' => 'getOwnerId',
         'access_token' => 'getAccessToken',
+        'git_access_token' => 'getGitAccessToken',
         'export_triggers' => 'getExportTriggers',
         'export_schedule' => 'getExportSchedule'
     ];
@@ -215,6 +220,7 @@ class RepoSyncUpdateParameters implements ModelInterface, ArrayAccess
         $this->container['name'] = isset($data['name']) ? $data['name'] : null;
         $this->container['owner_id'] = isset($data['owner_id']) ? $data['owner_id'] : null;
         $this->container['access_token'] = isset($data['access_token']) ? $data['access_token'] : null;
+        $this->container['git_access_token'] = isset($data['git_access_token']) ? $data['git_access_token'] : null;
         $this->container['export_triggers'] = isset($data['export_triggers']) ? $data['export_triggers'] : null;
         $this->container['export_schedule'] = isset($data['export_schedule']) ? $data['export_schedule'] : null;
     }
@@ -304,13 +310,37 @@ class RepoSyncUpdateParameters implements ModelInterface, ArrayAccess
     /**
      * Sets access_token
      *
-     * @param string|null $access_token Replaces the stored git provider access token. Only accepted for syncs that connect via a personal or self-hosted access token; returns `422` for syncs using other authentication methods. The new token must be able to access the same repository the sync is already configured for. When the request is authenticated via the `access_token` query or body parameter, this field is not applied and the stored token remains unchanged. Never returned in the response.
+     * @param string|null $access_token Replaces the stored git provider access token. Only accepted for syncs that connect via a personal or self-hosted access token; returns `422` for syncs using other authentication methods. The new token must be able to access the same repository the sync is already configured for. When the request is authenticated via the `access_token` query or body parameter, this field is not applied and the stored token remains unchanged. Never returned in the response. This parameter is deprecated. Please use `git_access_token` instead.
      *
      * @return $this
      */
     public function setAccessToken($access_token)
     {
         $this->container['access_token'] = $access_token;
+
+        return $this;
+    }
+
+    /**
+     * Gets git_access_token
+     *
+     * @return string|null
+     */
+    public function getGitAccessToken()
+    {
+        return $this->container['git_access_token'];
+    }
+
+    /**
+     * Sets git_access_token
+     *
+     * @param string|null $git_access_token Git access token for the repository. Always used as the git credential, regardless of how the request is authenticated. When both `access_token` and `git_access_token` are supplied, `git_access_token` takes precedence. Submitting a blank value returns a 422 error. Never returned in the response.
+     *
+     * @return $this
+     */
+    public function setGitAccessToken($git_access_token)
+    {
+        $this->container['git_access_token'] = $git_access_token;
 
         return $this;
     }
