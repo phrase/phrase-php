@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | **string** |  | [optional] 
+**id** | **string** |  | 
 **email** | **string** |  | [optional] 
 **username** | **string** |  | [optional] 
 **created_at** | **\DateTime** |  | [optional] 

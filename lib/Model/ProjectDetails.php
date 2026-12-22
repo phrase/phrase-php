@@ -412,6 +412,9 @@ class ProjectDetails implements ModelInterface, ArrayAccess
     {
         $invalidProperties = [];
 
+        if ($this->container['id'] === null) {
+            $invalidProperties[] = "'id' can't be null";
+        }
         $allowedValues = $this->getTranslationKeysSortCollationAllowableValues();
         if (!is_null($this->container['translation_keys_sort_collation']) && !in_array($this->container['translation_keys_sort_collation'], $allowedValues, true)) {
             $invalidProperties[] = sprintf(
@@ -438,7 +441,7 @@ class ProjectDetails implements ModelInterface, ArrayAccess
     /**
      * Gets id
      *
-     * @return string|null
+     * @return string
      */
     public function getId()
     {
@@ -448,7 +451,7 @@ class ProjectDetails implements ModelInterface, ArrayAccess
     /**
      * Sets id
      *
-     * @param string|null $id id
+     * @param string $id id
      *
      * @return $this
      */

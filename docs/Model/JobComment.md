@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | **string** |  | [optional] 
+**id** | **string** |  | 
 **message** | **string** |  | [optional] 
 **job_id** | **string** |  | [optional] 
 **user** | [**\Phrase\Model\UserPreview**](UserPreview.md) |  | [optional] 

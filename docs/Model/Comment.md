@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | **string** |  | [optional] 
+**id** | **string** |  | 
 **message** | **string** |  | [optional] 
 **has_replies** | **bool** |  | [optional] 
 **user** | [**\Phrase\Model\UserPreview**](UserPreview.md) |  | [optional] 

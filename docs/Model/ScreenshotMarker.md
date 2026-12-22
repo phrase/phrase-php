@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | **string** |  | [optional] 
+**id** | **string** |  | 
 **presentation** | [**\Phrase\Model\ScreenshotMarkerPresentation**](ScreenshotMarkerPresentation.md) |  | [optional] 
 **presentation_type** | **string** | Marker presentation style. The default value is &#x60;default&#x60;. | [optional] 
 **created_at** | **\DateTime** |  | [optional] 

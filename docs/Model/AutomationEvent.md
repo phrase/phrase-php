@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | **string** | Unique identifier of the automation event. | [optional] 
+**id** | **string** | Unique identifier of the automation event. | 
 **automation_id** | **string** | Identifier of the automation that produced this event. | [optional] 
 **state** | **string** | Outcome of the automation run. | [optional] 
 **triggered_by** | **string** | What caused the automation to run. | [optional] 

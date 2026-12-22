@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | **string** |  | [optional] 
+**id** | **string** |  | 
 **content** | **string** |  | [optional] 
 **unverified** | **bool** |  | [optional] 
 **excluded** | **bool** |  | [optional] 

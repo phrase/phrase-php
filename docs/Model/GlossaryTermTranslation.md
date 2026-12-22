@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | **string** |  | [optional] 
+**id** | **string** |  | 
 **locale_code** | **string** |  | [optional] 
 **content** | **string** |  | [optional] 
 **created_at** | **\DateTime** |  | [optional] 

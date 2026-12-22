@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | **string** |  | [optional] 
+**id** | **string** |  | 
 **version** | **int** |  | [optional] 
 **app_min_version** | **string** |  | [optional] 
 **app_max_version** | **string** |  | [optional] 

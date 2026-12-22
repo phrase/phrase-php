@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | **string** |  | [optional] 
+**id** | **string** |  | 
 **webhook_id** | **string** |  | [optional] 
 **response_status_code** | **int** |  | [optional] 
 **delivered_at** | **\DateTime** |  | [optional] 

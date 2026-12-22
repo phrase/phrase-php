@@ -269,6 +269,9 @@ class CheckIssue implements ModelInterface, ArrayAccess
     {
         $invalidProperties = [];
 
+        if ($this->container['id'] === null) {
+            $invalidProperties[] = "'id' can't be null";
+        }
         $allowedValues = $this->getCheckNameAllowableValues();
         if (!is_null($this->container['check_name']) && !in_array($this->container['check_name'], $allowedValues, true)) {
             $invalidProperties[] = sprintf(
@@ -303,7 +306,7 @@ class CheckIssue implements ModelInterface, ArrayAccess
     /**
      * Gets id
      *
-     * @return string|null
+     * @return string
      */
     public function getId()
     {
@@ -313,7 +316,7 @@ class CheckIssue implements ModelInterface, ArrayAccess
     /**
      * Sets id
      *
-     * @param string|null $id id
+     * @param string $id id
      *
      * @return $this
      */

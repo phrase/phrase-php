@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | **string** |  | [optional] 
+**id** | **string** |  | 
 **status** | **string** | The status of the download request. Possible values are &#x60;processing&#x60;, &#x60;completed&#x60;, and &#x60;error&#x60;. | [optional] 
 **result** | [**\Phrase\Model\LocaleDownloadResult**](LocaleDownloadResult.md) |  | [optional] 
 **params** | [**\Phrase\Model\LocaleDownloadParams**](LocaleDownloadParams.md) |  | [optional] 

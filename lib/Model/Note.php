@@ -205,6 +205,9 @@ class Note implements ModelInterface, ArrayAccess
     {
         $invalidProperties = [];
 
+        if ($this->container['id'] === null) {
+            $invalidProperties[] = "'id' can't be null";
+        }
         return $invalidProperties;
     }
 
@@ -223,7 +226,7 @@ class Note implements ModelInterface, ArrayAccess
     /**
      * Gets id
      *
-     * @return string|null
+     * @return string
      */
     public function getId()
     {
@@ -233,7 +236,7 @@ class Note implements ModelInterface, ArrayAccess
     /**
      * Sets id
      *
-     * @param string|null $id Unique code identifying the note.
+     * @param string $id Unique code identifying the note.
      *
      * @return $this
      */
